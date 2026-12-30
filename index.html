@@ -820,7 +820,7 @@ const Party=(()=>{
    c.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`},{transform:`translate(${x0+dx}px,${y0+dy}px) scale(1.2)`,offset:.35,easing:'ease-in'},{transform:`translate(${x1}px,${y1}px) scale(.7)`}],{duration:850,delay:i*55,fill:'both',easing:'ease-out'}).onfinish=()=>{c.remove();Game.tone(1200+i*40,.06,'square',.03)}}}};
 })();
 </script>
-<script>/* 6 trò chơi Dave gửi 30/12 (xuong-robot-6-tro.html), giữ nguyên trừ các chỗ ghi trong handoff.
+<script>/* 6 trò chơi.
    Mỗi trò: async turn(q,stage,api), async end(win,stage,api) */
 const TRO=(()=>{const MODES={};
 const MK={
