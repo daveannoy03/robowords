@@ -2896,8 +2896,9 @@ function jumpTo(i){M.i=Math.max(0,Math.min(LASTI,i));M.rv=false;NODES.forEach(n=
 /* mở một chương, coi như các chương trước đã xong 3 sao */
 function jumpCh(c){if(c>front())Game.outfit(c-1);for(let k=1;k<c;k++)if(reach(k)<LASTI){CHAPTERS[k-1].stages.forEach(s=>M.stars[s.id]??=3);if(k===M.v){M.i=LASTI;M.rv=false}else M.at[k]=[LASTI,false]}shut();goCh(c);sync();render()}
 /* ---------- Khóa phụ huynh ----------
-   Một phép tính giữa hai số có 1 chữ số, đáp án luôn là số dương */
-const sumQ=()=>{for(;;){const R=(a,b)=>a+(Math.random()*(b-a+1)|0),a=R(2,9),b=R(2,9),k=R(0,2),x=[a+b,a-b,a*b][k];if(x>0)return{t:`${a} ${'+−×'[k]} ${b}`,x}}};
+   Dạng đặt nhân tử chung: a × b + a × c = a × (b + c). Số chung đứng trước hoặc sau dấu ×.
+   Không dùng bảng nhân 2 và 5 vì lớp 2 đã học. Đáp án từ 30 đến 99 để người lớn nhẩm được */
+const sumQ=()=>{const N=[3,4,6,7,8,9],r=()=>N[Math.random()*6|0];for(;;){const a=r(),b=r(),c=r(),x=a*(b+c);if(b===c||a===b||a===c||x>99)continue;const m=n=>Math.random()<.5?`${a} × ${n}`:`${n} × ${a}`;return{t:`${m(b)} + ${m(c)}`,x}}};
 window.askAdult=()=>new Promise(done=>{let n={},v='',bad=0,t=0;const e=$id('khoa');
  const newQ=()=>{let k;do k=sumQ();while(k.t===n.t);n=k;v='';show()},show=msg=>{$id('kq').innerHTML=`${n.t} = <b>${v||'?'}</b>`;$id('km').textContent=msg||''};
  const end=ok=>{clearInterval(t);e.classList.remove('open');removeEventListener('keydown',key,true);done(ok)};
