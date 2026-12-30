@@ -120,6 +120,8 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #khoa{position:fixed;inset:0;z-index:96;display:none;place-items:center;background:rgba(40,14,36,.7);padding:12px}#khoa.open{display:grid}
 #khoa>div{position:relative;width:min(360px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:var(--cream);border-radius:20px;padding:18px;text-align:center}#khoa h2{margin:0;font-size:22px;padding:0 44px}#khoa p{margin:4px 0 8px;font-size:15px}#khoa .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:12px;background:#f0dccb;font:700 24px/1 system-ui}
 #kq{white-space:nowrap;font:700 27px/1.2 "Chakra Petch",sans-serif}#kq b{display:inline-block;min-width:52px;border-bottom:4px solid #1d55c4}#km{min-height:24px;font-size:14px;color:#b3212b;margin:4px 0}
+.mk{display:flex;gap:10px;justify-content:center}.mk i{width:46px;height:52px;border-radius:12px;border:2px solid #d9bba5;background:#fff;display:grid;place-items:center;font:700 26px/1 "Chakra Petch",sans-serif}.mk i.co{border-color:#1d55c4}#khoa .quen{margin-top:10px;min-height:44px;padding:4px 16px;background:none;border:0;box-shadow:none;color:#1d55c4;font:600 16px/1.2 "Be Vietnam Pro",sans-serif;text-decoration:underline}#khoa .quen[hidden]{display:none}
+@media(max-height:480px){#khoa>div{padding:8px 14px}#khoa h2{font-size:19px}#khoa p{margin:0 0 2px;font-size:14px}.mk i{width:38px;height:38px;font-size:20px}#km{min-height:18px;margin:2px 0;line-height:18px}.kp{gap:6px}#khoa .kp button{min-height:44px}#khoa .quen{margin-top:0;min-height:44px}}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kp button{min-height:clamp(44px,8.5dvh,58px);border-radius:12px;background:#fff;border:2px solid #ecd3c0;font:700 24px/1 "Chakra Petch",sans-serif}.kp .kok{background:#1d55c4;border-color:#1d55c4;color:#fff;font-size:20px}
 /* bóng nói đứng ngang đầu robot ở mốc đầu tầng, để không che tên boss phía trên */
 #bub.sr,#bub.sl{transform:none;left:44px;margin-bottom:-34px;animation:none}#bub.sl{left:auto;right:44px}#bub.sr::after,#bub.sl::after{display:none}
@@ -590,58 +592,24 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #game .spellov svg{height:80px}
 #game .spellov .und{min-height:46px;font-size:20px}
 }
-#game /* ---------- Mini test kiểu màn hình khóa ---------- */
-.mt.iph{max-width:none;margin:0}
-#game .iph{position:fixed;inset:0;z-index:5;overflow:auto;color:#fff;background:linear-gradient(rgba(28,12,44,.62),rgba(20,8,34,.86));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));font-family:system-ui,-apple-system,"SF Pro Display","Be Vietnam Pro",sans-serif}
-#game .iph.iup{transition:transform .5s cubic-bezier(.5,0,.8,.4),opacity .5s;transform:translateY(-100%);opacity:.3}
-#game .lktop{display:grid;justify-items:center;gap:8px;text-align:center}
-#game .lkl{width:30px;height:30px}
-#game .lkl svg{width:100%;height:100%;display:block}
-#game .lkl path{transition:transform .35s;transform-origin:17px 10px}
-#game .lkl.open path{transform:translateY(-3px) rotate(28deg)}
-#game .lkmid{align-self:center;display:grid;justify-items:center;gap:14px;text-align:center;width:100%}
-#game .lkmid p{margin:0;font-size:19px}
-#game .lkmid h2{margin:0;font-size:26px;font-weight:600;color:#fff}
-#game .lkt{font-size:clamp(64px,15vh,128px);line-height:1;font-weight:600;letter-spacing:-.02em}
-#game .lkd{font-size:22px;font-weight:500}
-#game .lkbot{width:min(760px,100%);display:flex;justify-content:space-between;align-self:end}
-#game .iph .lkb{min-width:64px;min-height:48px;padding:8px 14px;background:none;box-shadow:none;border-radius:14px;color:#fff;font:500 18px/1.2 system-ui,sans-serif}
-#game .lkb:active{opacity:.5}
-#game .iph .lkgo{min-height:60px;padding:0 40px;border-radius:30px;background:rgba(255,255,255,.92);color:#24102f;font:600 22px/1 system-ui,sans-serif;box-shadow:none}
-#game /* 4 ô số bé nhận được */
-.lks{display:flex;gap:12px;justify-content:center}
-#game .lks i{width:54px;height:60px;border-radius:14px;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;font:600 34px/1 system-ui,sans-serif;font-style:normal}
-#game .lks i.got{background:#fff;border-color:#fff;color:#24102f}
-#game .lks i.new{animation:lkin .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes lkin{from{transform:scale(0) rotate(-30deg)}}
-#game .lkq{font-size:16px;font-weight:600}
-#game .lkcard{align-self:start;margin-top:14px;width:min(760px,100%);background:var(--cream,#fff8f0);color:var(--ink);border-radius:26px;padding:16px 18px 6px;font-family:"Be Vietnam Pro",sans-serif}
-#game .lknum{position:fixed;inset:0;z-index:70;display:grid;place-content:center;justify-items:center;gap:6px;background:rgba(20,8,34,.7);text-align:center}
-#game .lknum b{width:150px;height:160px;border-radius:34px;background:#fff;color:#24102f;display:grid;place-items:center;font:600 108px/1 system-ui,sans-serif;animation:lkin .5s cubic-bezier(.2,1.6,.4,1)}
-#game .lknum span{font-size:22px;font-weight:600}
-#game /* bàn phím mật mã */
-.lkdots{display:flex;gap:24px;margin:4px 0 8px}
-#game .lkdots i{width:15px;height:15px;border-radius:50%;border:2px solid #fff}
-#game .lkdots i.on{background:#fff}
-#game .lkdots.bad{animation:lkbad .45s}
-@keyframes lkbad{20%,60%{transform:translateX(-18px)}40%,80%{transform:translateX(18px)}}
-#game .lkp{--k:clamp(56px,10.4vh,84px);display:grid;grid-template-columns:repeat(3,var(--k));gap:clamp(9px,1.8vh,17px) clamp(20px,3vh,28px);justify-content:center}
-#game .iph .lkp button{width:var(--k);height:var(--k);min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.2);box-shadow:none;color:#fff;display:grid;place-content:center;justify-items:center;font:400 calc(var(--k)*.45)/1 system-ui,-apple-system,sans-serif}
-#game .lkp button:last-child{grid-column:2}
-#game .lkp small{font-size:calc(var(--k)*.125);font-weight:700;letter-spacing:.16em;margin:2px 0 0 .16em;min-height:1em;color:#fff}
-#game .iph .lkp button:active,#game .iph .lkp button.hit{background:rgba(255,255,255,.62)}
-@media(max-height:620px){#game .lks i{width:44px;height:46px;font-size:27px}
-#game .lkmid{gap:8px}
-#game .lkl{width:22px;height:22px}
-#game .lkcard{margin-top:8px;padding:10px 14px 4px}
+#game /* ---------- Mini test: 4 ô số ở trên,#game câu hỏi ở dưới ---------- */
+.lks{display:flex;gap:14px;justify-content:center;margin:4px 0 12px}
+#game .lks i{width:64px;height:68px;border-radius:16px;border:3px dashed #d9bba5;background:#fff;color:var(--ink);display:grid;place-items:center;font:700 38px/1 "Chakra Petch",sans-serif}
+#game .lks i.next{border:3px solid #1d55c4}
+#game .lks i.got{border:3px solid #1d55c4;background:#1d55c4;color:#fff}
+#game .lks.du i{background:#1f9d6a;border-color:#1f9d6a;animation:lkin .5s cubic-bezier(.2,1.6,.4,1)}
+#game .lks i.new{animation:lkin .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes lkin{from{transform:scale(.6)}}
+#game .mth button{white-space:nowrap}
+#game .lkfly{position:fixed;z-index:70;border-radius:16px;background:#1d55c4;color:#fff;display:grid;place-items:center;font:700 38px/1 "Chakra Petch",sans-serif;pointer-events:none}
+#game .mts{display:grid;justify-items:center;gap:14px;padding:28px 0;text-align:center}
+#game .mts p{margin:0;font-size:20px}
+@media(max-height:620px){#game .lks{margin:0 0 6px}
+#game .lks i{width:44px;height:46px;font-size:27px;border-radius:12px}
+#game .lkfly{font-size:27px}
+#game .mth{margin-bottom:4px}
 }
-@media(max-height:480px){#game .iph.kpad .lkmid{grid-template-columns:1fr 1fr;align-items:center}
-#game .iph.kpad .lkp{--k:58px;gap:8px 18px;grid-row:1/5;grid-column:2}
-#game .iph.kpad .lkbot{position:absolute;bottom:8px;left:16px;right:16px;width:auto}
-#game .iph.kpad .lktop{display:none}
-}
-@media(prefers-reduced-motion:reduce){#game .lks i.new,#game .lknum b,#game .lkdots.bad{animation:none}
-#game .iph.iup{transition:none}
+@media(prefers-reduced-motion:reduce){#game .lks i.new,#game .lks.du i{animation:none}
 }
 #game /* ---------- Cửa hàng ---------- */
 .store{display:flex;flex-direction:column;min-height:0}
@@ -2489,9 +2457,9 @@ setInterval(()=>{if(!document.hidden&&!PARENT&&Date.now()-lastTap<6e4){dayLog().
 const MN=5,MOK=4,learned=()=>Object.keys(S.srs).filter(isW),pad2=n=>String(n).padStart(2,'0');
 /* câu tự viết và xếp chữ đổi thành điền chữ cho nhanh */
 const plain=(t,k)=>fit(t,{e:'d',s:'d',b:'a'}[k]||k);
-function miniPlan(first=[]){const out=[],n=t=>out.filter(q=>q.t===t).length,add=(t,k,max=1)=>{if(out.length>=MN||!isW(t))return;k=plain(t,k);if(n(t)<max&&!out.some(q=>q.t===t&&q.k===k))out.push({t,k})};
+function miniPlan(){const out=[],n=t=>out.filter(q=>q.t===t).length,add=(t,k,max=1)=>{if(out.length>=MN||!isW(t))return;k=plain(t,k);if(n(t)<max&&!out.some(q=>q.t===t&&q.k===k))out.push({t,k})};
  const kindOf=t=>Object.keys(S.bad).find(x=>x.split('|')[0]===t)?.split('|')[1]||'c',L=learned();
- mix(S.mini.pick).forEach(t=>add(t,kindOf(t)));first.forEach(q=>add(q.t,q.k));
+ mix(S.mini.pick).forEach(t=>add(t,kindOf(t)));
  mix(Object.keys(S.wrong)).forEach(x=>add(...x.split('|')));
  Object.keys(S.bad).sort((a,b)=>S.bad[b].n-S.bad[a].n||S.bad[b].d-S.bad[a].d).forEach(x=>add(...x.split('|')));
  L.filter(w=>wrongs(w)).sort((a,b)=>wrongs(b)-wrongs(a)).forEach(t=>add(t,'c'));
@@ -2500,46 +2468,27 @@ function miniPlan(first=[]){const out=[],n=t=>out.filter(q=>q.t===t).length,add=
  for(const k of ['a','f','c','b'])for(const t of mix(L))if(out.length<MN&&!out.some(q=>q.t===t&&q.k===k))out.push({t,k});
  return spread(mix(out))}
 const miniReady=()=>S.mini.on&&learned().length>3;
-/* Màn hình khóa: mỗi câu đúng nhận 1 số, đủ 4 số thì nhập mật mã để vào game. Sai câu thứ hai là không còn đủ 4 câu đúng nên làm lượt mới */
-const LOCKI='<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="#fff"/></svg>';
-const KEYL=['','','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'];
+/* Một màn hình duy nhất: 4 ô số ở trên, câu hỏi ở dưới. Đúng câu nào số bay lên ô đó, đủ 4 ô thì vào game. Câu sai quay lại ở cuối lượt, số đã có vẫn giữ */
 async function mini(now){
- const me=++run,on=()=>me===run;Music.scene('map');bg('');let again=[];
- const lk=(top,mid,cls='',right='')=>{app.innerHTML=`<div class="mt iph ${cls}"><div class="lktop"><span class="lkl">${LOCKI}</span>${top}</div>${mid}<div class="lkbot">${now?'<button class="lkb" data-act="home">Để sau</button>':'<button class="lkb" id="mpass">Phụ huynh</button>'}${right}</div></div>`;const b=$('#mpass');if(b)b.onclick=()=>window.askAdult().then(ok=>{if(ok&&on())leave()})};
- const slots=(code,n,fresh)=>`<div class="lks" aria-label="Bé có ${n} trên ${MOK} số">${code.map((d,i)=>`<i class="${i<n?'got':''} ${fresh&&i===n-1?'new':''}">${i<n?d:''}</i>`).join('')}</div>`;
- const hold=async(top,mid)=>{lk(top,`<div class="lkmid">${mid}</div>`);const c=setInterval(()=>on()&&$('.lkt')?clock():clearInterval(c),5000);clock();await new Promise(r=>$('#fight').onclick=r);clearInterval(c);return on()};
- const clock=()=>{const d=new Date(),t=$('.lkt');if(t){t.textContent=`${d.getHours()}:${pad2(d.getMinutes())}`;$('.lkd').textContent=`${['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][d.getDay()]}, ${d.getDate()} tháng ${d.getMonth()+1}`}};
- if(!await hold('<div class="lkd"></div><div class="lkt"></div>',`${slots(Array(MOK).fill(''),0)}<p>Mỗi câu đúng bé nhận 1 số.<br>Đủ ${MOK} số là mở khóa.</p><button class="lkgo" id="fight">Bắt đầu</button>`))return;
- for(;;){
-  const q=miniPlan(again),pool=learned(),res=[],bad=[],code=mix([0,1,2,3,4,5,6,7,8,9]).slice(0,MOK);let ok=0;
-  $('#fight').disabled=true;await Promise.race([Promise.all([...new Set(q.map(x=>HOME[x.t].c))].map(c=>Game.preload(c))),wait(5000)]);if(!on())return;
-  lk('<div id="lkh"></div>',`<div class="lkcard">${mute()}<div id="q"></div></div>`);
-  const head=f=>$('#lkh').innerHTML=slots(code,ok,f)+`<div class="lkq">Câu ${Math.min(res.length+1,q.length)} trên ${q.length}</div>`;
-  for(const it of q){head();const r=await askOne(it,pool,'',me);if(!r)return;res.push(r.good);count(it.t,r.good,it.k);
-   if(r.good){ok++;yes();clearOne(it.t,it.k)}else{no();bad.push(it)}save();
-   $('#m').innerHTML=r.good?'<span class="good">Đúng rồi!</span>':`<span class="bad">“${it.t}” là ${vi(it.t)}.</span>`;
-   await wait(600);if(!on())return;
-   if(r.good){const e=document.createElement('div');e.className='lknum';e.innerHTML=`<b>${code[ok-1]}</b><span>Số thứ ${ok}</span>`;$('.iph').append(e);await wait(1500);if(!on())return;e.remove();$('#lkh').innerHTML=slots(code,ok,1)+'<div class="lkq">&nbsp;</div>';await wait(450);if(!on())return}
-   else if(!r.told){await wrongCard(it.t,on,{old:async()=>{await say(it.t);await wait(1000)}});if(!on())return}
-   if(ok>=MOK||bad.length>MN-MOK)break}
-  const win=ok>=MOK;dayLog().t.push(ok+'/'+res.length);S.mini.h=[{at:Date.now(),ok,n:res.length,win,bad:bad.map(x=>x.t)},...S.mini.h].slice(0,30);save();
-  if(win){await passcode(code);if(!on())return;Party.fanfare();$('.lkl').classList.add('open');$('#lkm').textContent='Mở khóa rồi!';await wait(900);if(!on())return;$('.iph').classList.add('iup');await wait(480);if(on())leave();return}
-  no();again=bad;
-  if(!await hold('',`<h2>Bé mới có ${ok} số</h2>${slots(code,ok)}<p>Cần đủ ${MOK} số. Bé nghe lại các từ này rồi làm lượt mới nhé.</p><div class="mtw">${bad.map(x=>`<button data-say="${x.t}">${spk}<b>${x.t}</b><span>${vi(x.t)}</span></button>`).join('')}</div><button class="lkgo" id="fight">Làm lại</button>`))return;
- }
- /* nhập mật mã như iPhone: đủ 4 số thì tự kiểm tra, sai thì rung và nhập lại */
- function passcode(code){return new Promise(done=>{let v='',hold=false;
-  lk('',`<div class="lkmid"><h2 id="lkm" role="status">Nhập mật mã</h2>${slots(code,MOK)}<div class="lkdots">${'<i></i>'.repeat(MOK)}</div><div class="lkp">${[1,2,3,4,5,6,7,8,9,0].map(k=>`<button data-lk="${k}" aria-label="Số ${k}">${k}<small>${KEYL[k]}</small></button>`).join('')}</div></div>`,'kpad','<button class="lkb" id="lkx">Xóa</button>');
-  const dots=()=>document.querySelectorAll('.lkdots i').forEach((e,i)=>e.classList.toggle('on',i<v.length));
-  const press=async k=>{if(hold||!on())return;if(k==='<'){v=v.slice(0,-1);return dots()}v+=k;dots();if(v.length<MOK)return;hold=true;await wait(220);if(!on())return;
-   if(v===code.join('')){document.removeEventListener('keydown',key);return done()}
-   const d=$('.lkdots');d.classList.add('bad');$('#lkm').textContent='Sai mật mã. Nhập lại nhé';no();await wait(480);if(!on())return;d.classList.remove('bad');v='';dots();hold=false};
-  const key=e=>{if(!on())return document.removeEventListener('keydown',key);if(/^[0-9]$/.test(e.key)){const b=$(`[data-lk="${e.key}"]`);b?.classList.add('hit');setTimeout(()=>b?.classList.remove('hit'),120);press(e.key)}else if(e.key==='Backspace')press('<')};
-  document.addEventListener('keydown',key);
-  $('.lkp').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-lk]');if(b){e.preventDefault();press(b.dataset.lk)}});
-  /* bàn phím và trợ năng bấm nút bằng click không có con trỏ */
-  $('.lkp').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(b&&!e.detail)press(b.dataset.lk)});
-  $('#lkx').onclick=()=>press('<')})}
+ const me=++run,on=()=>me===run;Music.scene('map');bg('');const q=miniPlan(),pool=learned(),code=mix([1,2,3,4,5,6,7,8,9]).slice(0,MOK),bad=[];let ok=0,n=0;
+ app.innerHTML=`<div class="mt play panel"><div class="mth"><b id="lkm" role="status">Trả lời đúng ${MOK} câu để vào game</b>${now?'<button data-act="home">Để sau</button>':'<button id="mpass">Phụ huynh</button>'}</div><div class="lks">${code.map(()=>'<i></i>').join('')}</div>${mute()}<div id="q"><div class="mts"><p>Đúng 1 câu, bé được 1 số.</p><button class="go big" id="fight">Bắt đầu</button></div></div></div>`;
+ const b=$('#mpass'),box=[...document.querySelectorAll('.lks i')],lab=()=>$('.lks').setAttribute('aria-label',`Bé có ${ok} trên ${MOK} số`),mark=()=>box.forEach((e,i)=>e.classList.toggle('next',i===ok));lab();mark();
+ if(b)b.onclick=()=>window.askAdult().then(y=>{if(y&&on())leave()});
+ /* máy chỉ phát tiếng sau khi bé chạm lần đầu, nên lúc mới mở app cần nút Bắt đầu. Âm thanh đã bật thì hỏi luôn */
+ if(!(ac&&ac.state==='running'))await new Promise(r=>$('#fight').onclick=r);if(!on())return;const f=$('#fight');if(f)f.disabled=true;
+ await Promise.race([Promise.all([...new Set(q.map(x=>HOME[x.t].c))].map(c=>Game.preload(c))),wait(5000)]);if(!on())return;
+ while(ok<MOK&&q.length){const it=q.shift(),r=await askOne(it,pool,'',me);if(!r)return;n++;count(it.t,r.good,it.k);
+  if(r.good){yes();clearOne(it.t,it.k)}else{no();bad.push(it.t);q.push(it)}save();
+  $('#m').innerHTML=r.good?'<span class="good">Đúng rồi!</span>':`<span class="bad">“${it.t}” là ${vi(it.t)}. Câu này sẽ quay lại.</span>`;
+  if(r.good){await fly(box[ok],code[ok]);if(!on())return;ok++;lab();mark();await wait(500);if(!on())return}
+  else{await wait(600);if(!on())return;if(!r.told){await wrongCard(it.t,on,{msg:'Câu này sẽ quay lại.',old:async()=>{await say(it.t);await wait(1000)}});if(!on())return}}}
+ dayLog().t.push(ok+'/'+n);S.mini.h=[{at:Date.now(),ok,n,win:true,bad:[...new Set(bad)]},...S.mini.h].slice(0,30);save();
+ $('.lks').classList.add('du');$('#lkm').textContent='Mở khóa rồi!';Party.fanfare();await wait(1300);if(on())leave();
+ /* số bay từ câu hỏi lên ô */
+ async function fly(e,d){const t=e.getBoundingClientRect(),f=$('#q').getBoundingClientRect(),s=document.createElement('b');s.className='lkfly';s.textContent=d;s.style.cssText=`left:${t.left}px;top:${t.top}px;width:${t.width}px;height:${t.height}px`;$('.mt').append(s);
+  const dx=f.left+f.width/2-t.left-t.width/2,dy=Math.min(f.top+f.height/2,innerHeight*.7)-t.top-t.height/2;
+  try{await Promise.race([s.animate([{transform:`translate(${dx}px,${dy}px) scale(.4)`,opacity:0},{transform:`translate(${dx}px,${dy}px) scale(2.2)`,opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?1:850,easing:'ease-in-out'}).finished,wait(1100)])}catch(x){}
+  s.remove();e.textContent=d;e.classList.add('got','new')}
 }
 /* ---------- Phần phụ huynh ---------- */
 let PT='xem',PCH=0;
@@ -2563,7 +2512,7 @@ function pSee(){
  <h2>Nhật ký</h2>${rows.length?`<div class="ptab"><table><tr><th>Ngày</th><th>Thời gian</th><th>Số câu</th><th>Đúng</th><th>Mốc đã qua</th><th>Mini test</th></tr>${rows.map(d=>{const o=L[d];return `<tr><td>${d===T?'Hôm nay':dLabel(d)}</td><td>${min(o.s)} phút</td><td>${o.q}</td><td>${pct(o.ok,o.q)}</td><td>${o.b}</td><td>${o.t.length?o.t.map(v=>typeof v==='number'?v+'/10':v).join(', '):'–'}</td></tr>`}).join('')}</table></div>`:'<p>Chưa có ngày nào. Nhật ký ghi từ lần học tới.</p>'}</section>`)}
 function pMini(){
  const m=S.mini,ws=learned(),src=(PCH?ws.filter(w=>HOME[w].c===PCH):ws.filter(w=>wrongs(w)||m.pick.includes(w)).sort((a,b)=>wrongs(b)-wrongs(a)).slice(0,60)),cs=[...new Set(ws.map(w=>HOME[w].c))].sort((a,b)=>a-b);
- shell(`<section class="panel ph"><div class="pline"><div><b>Bắt buộc làm mini test khi vào game</b><p>Tối đa ${MN} câu. Mỗi câu đúng nhận 1 số, đủ ${MOK} số thì nhập mật mã để vào. Chưa đủ thì bé làm lượt mới.</p></div><button class="psw" role="switch" aria-checked="${!!m.on}" data-mini="on" aria-label="Bắt buộc làm mini test"><i></i><span>${m.on?'Bật':'Tắt'}</span></button></div>
+ shell(`<section class="panel ph"><div class="pline"><div><b>Bắt buộc làm mini test khi vào game</b><p>Đúng ${MOK} câu là vào game. Câu sai sẽ quay lại cho tới khi bé làm đúng.</p></div><button class="psw" role="switch" aria-checked="${!!m.on}" data-mini="on" aria-label="Bắt buộc làm mini test"><i></i><span>${m.on?'Bật':'Tắt'}</span></button></div>
  ${ws.length<4?'<p><b>Bé chưa học đủ 4 từ nên chưa có mini test.</b></p>':''}
  <h2>Từ bạn chọn (${m.pick.length}/${MN})</h2><p>${m.pick.length?'Mini test chọn các từ này trước. Chạm để bỏ.':'Chưa chọn từ nào. Game tự lấy câu bé đã sai, thiếu thì thêm từ đến hạn ôn.'}</p>${m.pick.length?`<div class="mtw sm">${m.pick.map(w=>`<button data-mp="${w}" aria-pressed="true"><b>${w}</b><span>${vi(w)}</span></button>`).join('')}</div>`:''}
  <div class="pline"><h2>Thêm từ</h2><select id="pch" aria-label="Lọc từ"><option value="0">Từ bé từng sai</option>${cs.map(c=>`<option value="${c}" ${c===PCH?'selected':''}>Chương ${c}: ${CHAPTERS[c-1].name}</option>`).join('')}</select></div>
@@ -2896,17 +2845,30 @@ function jumpTo(i){M.i=Math.max(0,Math.min(LASTI,i));M.rv=false;NODES.forEach(n=
 /* mở một chương, coi như các chương trước đã xong 3 sao */
 function jumpCh(c){if(c>front())Game.outfit(c-1);for(let k=1;k<c;k++)if(reach(k)<LASTI){CHAPTERS[k-1].stages.forEach(s=>M.stars[s.id]??=3);if(k===M.v){M.i=LASTI;M.rv=false}else M.at[k]=[LASTI,false]}shut();goCh(c);sync();render()}
 /* ---------- Khóa phụ huynh ----------
-   Dạng đặt nhân tử chung: a × b + a × c = a × (b + c). Số chung đứng trước hoặc sau dấu ×.
-   Không dùng bảng nhân 2 và 5 vì lớp 2 đã học. Đáp án từ 30 đến 99 để người lớn nhẩm được */
-const sumQ=()=>{const N=[3,4,6,7,8,9],r=()=>N[Math.random()*6|0];for(;;){const a=r(),b=r(),c=r(),x=a*(b+c);if(b===c||a===b||a===c||x>99)continue;const m=n=>Math.random()<.5?`${a} × ${n}`:`${n} × ${a}`;return{t:`${m(b)} + ${m(c)}`,x}}};
-window.askAdult=()=>new Promise(done=>{let n={},v='',bad=0,t=0;const e=$id('khoa');
- const newQ=()=>{let k;do k=sumQ();while(k.t===n.t);n=k;v='';show()},show=msg=>{$id('kq').innerHTML=`${n.t} = <b>${v||'?'}</b>`;$id('km').textContent=msg||''};
+   Mật khẩu 4 số do phụ huynh đặt, lưu riêng ở MKEY nên xóa tiến độ hay nhập sao lưu không làm mất.
+   Trước khi đặt, đổi hoặc quên mật khẩu đều phải giải 11 × số từ 10 đến 49. askAdult(true): vào thẳng phần đổi mật khẩu */
+const MKEY='robowords-mat-khau';let MK='',KBAD=0,KTO=0;try{MK=localStorage.getItem(MKEY)||''}catch(e){}if(!/^\d{4}$/.test(MK))MK='';
+const setMK=v=>{MK=v;try{localStorage.setItem(MKEY,v)}catch(e){}};
+const sumQ=()=>{const n=10+(Math.random()*40|0);return{t:`11 × ${n}`,x:11*n}};
+window.askAdult=doi=>new Promise(done=>{let n={},v='',moi='',st='',msg='',t=0;const e=$id('khoa');
+ const T={nhap:['Dành cho phụ huynh','Nhập mật khẩu 4 số'],toan:[doi?'Đổi mật khẩu':'Cài mật khẩu','Giải phép tính này trước khi cài mật khẩu'],moi:['Đặt mật khẩu mới','Chọn 4 số mà bé không biết'],lai:['Đặt mật khẩu mới','Nhập lại 4 số vừa chọn']};
+ const cho=()=>Math.ceil((KTO-Date.now())/1e3);
+ const show=()=>{const w=cho();$id('kq').innerHTML=st==='toan'?`${n.t} = <b>${v||'?'}</b>`:`<div class="mk" aria-label="Đã nhập ${v.length} trên 4 số">${[0,1,2,3].map(i=>`<i class="${i<v.length?'co':''}">${i<v.length?st==='nhap'?'●':v[i]:''}</i>`).join('')}</div>`;$id('km').textContent=w>0?`Sai 3 lần. Đợi ${w} giây.`:msg};
+ const go=(s,m='')=>{st=s;v='';msg=m;if(s==='toan'){let k;do k=sumQ();while(k.t===n.t);n=k}e.querySelector('h2').textContent=T[s][0];e.querySelector('p').textContent=T[s][1];e.querySelector('.quen').hidden=s!=='nhap';e.querySelector('.kok').style.visibility=s==='toan'?'':'hidden';show()};
  const end=ok=>{clearInterval(t);e.classList.remove('open');removeEventListener('keydown',key,true);done(ok)};
- const press=k=>{if(k==='x')return end(false);if(t)return;if(k==='<')v=v.slice(0,-1);else if(k==='ok'){if(!v)return;if(+v===n.x)return end(true);bad++;newQ();
-   if(bad%3===0){let s=30;const tick=()=>{$id('km').textContent=`Sai 3 lần. Đợi ${s} giây.`;if(s--<=0){clearInterval(t);t=0;show()}};tick();t=setInterval(tick,1000)}else show('Chưa đúng. Thử phép tính mới.');return}else if(v.length<2)v+=k;show()};
+ const sai=m=>{if(++KBAD%3===0)KTO=Date.now()+3e4;go(st,m)};
+ const press=k=>{if(k==='x')return end(false);if(k==='quen')return st==='nhap'&&go('toan');if(cho()>0)return;
+  if(k==='<')v=v.slice(0,-1);
+  else if(k==='ok'){if(st!=='toan'||!v)return;if(+v!==n.x)return sai('Chưa đúng. Thử phép tính mới.');KBAD=0;return go('moi')}
+  else{if(v.length>=(st==='toan'?3:4))return;v+=k;msg='';
+   if(st!=='toan'&&v.length===4){
+    if(st==='nhap'){if(v!==MK)return sai('Sai mật khẩu. Nhập lại nhé.');KBAD=0;return end(true)}
+    if(st==='moi'){moi=v;return go('lai')}
+    if(v!==moi)return go('moi','Hai lần nhập chưa giống nhau. Đặt lại nhé.');setMK(v);toast('Đã lưu mật khẩu phụ huynh');return end(true)}}
+  show()};
  const key=ev=>{ev.stopPropagation();const k=ev.key;if(/^[0-9]$/.test(k))press(k);else if(k==='Backspace')press('<');else if(k==='Enter'){ev.preventDefault();press('ok')}else if(k==='Escape')press('x')};
- e.innerHTML=`<div><button class="x" data-k="x" aria-label="Đóng">×</button><h2>Dành cho phụ huynh</h2><p>Giải phép tính để tiếp tục</p><div id="kq" aria-live="polite"></div><div id="km" role="status"></div><div class="kp">${['1','2','3','4','5','6','7','8','9','<','0','ok'].map(k=>`<button data-k="${k}" ${k==='<'?'aria-label="Xóa số"':''} class="${k==='ok'?'kok':''}">${k==='<'?'⌫':k==='ok'?'Xong':k}</button>`).join('')}</div></div>`;
- e.onclick=ev=>{const b=ev.target.closest('[data-k]');if(b)press(b.dataset.k)};e.classList.add('open');addEventListener('keydown',key,true);newQ()});
+ e.innerHTML=`<div><button class="x" data-k="x" aria-label="Đóng">×</button><h2></h2><p></p><div id="kq" aria-live="polite"></div><div id="km" role="status"></div><div class="kp">${['1','2','3','4','5','6','7','8','9','<','0','ok'].map(k=>`<button data-k="${k}" ${k==='<'?'aria-label="Xóa số"':''} class="${k==='ok'?'kok':''}">${k==='<'?'⌫':k==='ok'?'Xong':k}</button>`).join('')}</div><button class="quen" data-k="quen">Quên mật khẩu</button></div>`;
+ e.onclick=ev=>{const b=ev.target.closest('[data-k]');if(b)press(b.dataset.k)};e.classList.add('open');addEventListener('keydown',key,true);t=setInterval(()=>{if(KTO&&cho()>-2)show()},1000);go(MK&&!doi?'nhap':'toan')});
 $id('adult').onclick=()=>{if(!busy)askAdult().then(ok=>ok&&adult())};
 /* vào lại sau khi để nền từ 30 phút thì làm mini test lại, không cắt ngang bài đang làm */
 let hidAt=0,needLock=false;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt){const d=Date.now()-hidAt;if(d>18e5)needLock=true;/* rời máy trên 1 phút thì đóng phần phụ huynh */if(d>6e4){if(document.querySelector('#game.open .ph,#game.open .voc'))Game.leave()}}});
@@ -2923,10 +2885,11 @@ const saveBox=out=>{sheet(`<div class="cen"><h2>${out?'Sao lưu tiến độ':'N
  $id('jok').onclick=async()=>{if(!out)return importSave(x.value.trim());let ok=false;x.focus();x.select();x.setSelectionRange(0,x.value.length);try{ok=document.execCommand('copy')}catch(e){}if(!ok)try{await navigator.clipboard.writeText(x.value);ok=true}catch(e){}toast(ok?'Đã chép mã sao lưu':'Chưa chép được. Chạm giữ vào ô rồi chọn Sao chép')}};
 const importSave=t=>{let o;try{o=JSON.parse(t)}catch(e){}if(!o?.game?.stats||!(o.map?.i>=0))return toast('Mã này không phải mã sao lưu của game');Game.load(o.game);Game.save();M=upgradeSave(o.map);store();if(shutCh())view(front());setCh(M.v);sync();shut();backdrop();render();toast('Đã nhập tiến độ')};
 const adult=tab=>Game.parent(NODES[upIdx],tab).then(render);
-function setPage(E){E.innerHTML=(`<div class="cen"><label>Nhảy tới mốc <select id="jump">${NODES.map((n,i)=>`<option value="${i}" ${i===M.i?'selected':''}>${i+1}. ${n.type==='stage'?'Bài '+n.n+': ':n.type==='boss'?'Boss: ':''}${n.label}</option>`).join('')}</select></label><div class="row2"><button id="jgo">Nhảy tới mốc này</button></div><label>Số bài từ mới mỗi ngày <select id="jper">${[[1,'1 bài'],[2,'2 bài'],[3,'3 bài'],[4,'4 bài'],[99,'Không giới hạn']].map(([v,t])=>`<option value="${v}" ${Game.per()===v?'selected':''}>${t}</option>`).join('')}</select></label><label>Thông báo cho bé <select id="jtb">${[[2,'Chờ bé bấm Understand'],[1,'Tự tắt sau vài giây'],[0,'Tắt thông báo']].map(([v,t])=>`<option value="${v}" ${Game.data().tb===v?'selected':''}>${t}</option>`).join('')}</select></label><label>Hướng dẫn chơi <select id="jhd">${[[5,'Bé phải đọc 5 giây'],[8,'Bé phải đọc 8 giây'],[12,'Bé phải đọc 12 giây'],[-1,'Không bắt chờ'],[0,'Tắt hướng dẫn']].map(([v,t])=>`<option value="${v}" ${Game.data().hds===v?'selected':''}>${t}</option>`).join('')}</select></label><div class="row2"><button id="jhr">Hiện lại mọi hướng dẫn</button></div><div class="row2"><button id="jex">Xuất sao lưu</button><button id="jim">Nhập sao lưu</button></div><div class="row2"><button id="jco">Thêm 500 xu</button><button id="jrs">Xóa tiến độ</button></div></div>`);
+function setPage(E){E.innerHTML=(`<div class="cen"><label>Nhảy tới mốc <select id="jump">${NODES.map((n,i)=>`<option value="${i}" ${i===M.i?'selected':''}>${i+1}. ${n.type==='stage'?'Bài '+n.n+': ':n.type==='boss'?'Boss: ':''}${n.label}</option>`).join('')}</select></label><div class="row2"><button id="jgo">Nhảy tới mốc này</button></div><label>Số bài từ mới mỗi ngày <select id="jper">${[[1,'1 bài'],[2,'2 bài'],[3,'3 bài'],[4,'4 bài'],[99,'Không giới hạn']].map(([v,t])=>`<option value="${v}" ${Game.per()===v?'selected':''}>${t}</option>`).join('')}</select></label><label>Thông báo cho bé <select id="jtb">${[[2,'Chờ bé bấm Understand'],[1,'Tự tắt sau vài giây'],[0,'Tắt thông báo']].map(([v,t])=>`<option value="${v}" ${Game.data().tb===v?'selected':''}>${t}</option>`).join('')}</select></label><label>Hướng dẫn chơi <select id="jhd">${[[5,'Bé phải đọc 5 giây'],[8,'Bé phải đọc 8 giây'],[12,'Bé phải đọc 12 giây'],[-1,'Không bắt chờ'],[0,'Tắt hướng dẫn']].map(([v,t])=>`<option value="${v}" ${Game.data().hds===v?'selected':''}>${t}</option>`).join('')}</select></label><div class="row2"><button id="jhr">Hiện lại mọi hướng dẫn</button></div><div class="row2"><button id="jex">Xuất sao lưu</button><button id="jim">Nhập sao lưu</button></div><div class="row2"><button id="jmk">Đổi mật khẩu phụ huynh</button></div><div class="row2"><button id="jco">Thêm 500 xu</button><button id="jrs">Xóa tiến độ</button></div></div>`);
  $id('jtb').onchange=e=>{Game.data().tb=+e.target.value;Game.save();toast('Đã lưu')};
  $id('jhd').onchange=e=>{Game.data().hds=+e.target.value;Game.save();toast('Đã lưu')};$id('jhr').onclick=()=>{Game.data().hd={};Game.save();toast('Đã bật lại mọi hướng dẫn')};
  $id('jper').onchange=e=>{Game.per(+e.target.value);toast('Đã lưu')};
+ $id('jmk').onclick=()=>askAdult(true);
  $id('jex').onclick=()=>{Game.leave();saveBox(true)};$id('jim').onclick=()=>{Game.leave();saveBox(false)};
  $id('jgo').onclick=()=>{jumpTo(+$id('jump').value);Game.leave()};
  $id('jco').onclick=()=>{Game.data().coins+=500;Game.save();render();toast('Đã thêm 500 xu')};
