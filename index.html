@@ -134,6 +134,8 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 .lucb{width:min(420px,100%);height:20px;border-radius:10px;background:#ead2c1;overflow:hidden;margin:2px auto 14px}.lucb i{display:block;height:100%;background:#ffc93c;border-radius:10px}
 .who.two img{height:150px;max-width:46%;object-fit:contain}.lucn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lucn .cta{margin:0;min-width:150px;padding:10px 16px;font-size:20px}.lucn .cta small{display:block;font-size:14px;font-weight:600;color:inherit}.lucn .phu{background:#f0dcca;color:#33172f}.lucn .cta:disabled{opacity:.55}
 
+.chuoi{position:fixed;left:50%;top:max(12px,var(--tren,0px));transform:translateX(-50%);z-index:89;pointer-events:none;display:flex;gap:10px;align-items:baseline;white-space:nowrap;background:#ffc93c;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:7px 20px;animation:chuoi 2.4s both}.chuoi b{font:700 20px/1.2 "Chakra Petch",sans-serif}.chuoi span{font-weight:700;font-size:16px}@keyframes chuoi{0%{opacity:0;transform:translate(-50%,-24px)}9%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-12px)}}@media(max-width:480px){.chuoi{padding:6px 14px}.chuoi b{font-size:17px}.chuoi span{font-size:14px}}
+
 #game{color-scheme:light;--ink:#33172f;--soft:#6d4a63;--sky:#f28a4b;--paper:#fff8f0;--line:#e9cdb9;--blue:#1d55c4;--red:#cf2f36;--ok:#0b7a5a}
 #game *{box-sizing:border-box;min-width:0}
 #game{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -1076,6 +1078,8 @@ const Party=(()=>{
   fanfare(){[523,659,784,1047].forEach((f,i)=>T(f,i*130,i>2?.55:.18));[659,784,1319].forEach(f=>T(f,540,.6,'sine',.05))},
   /* Thông báo cho bé. S.tb: 2 chờ bé bấm Understand, 1 tự tắt sau vài giây, 0 tắt hẳn. Trả về khi bé đã đọc xong */
   praise(en,vi,ms=1700){return cur=cur.then(()=>note('praise',`<i></i><div><b>${en}</b><span>${vi}</span>%</div>`,Math.max(ms,2800)))},
+  /* chuỗi đúng: thẻ nhỏ phía trên, tự biến mất, không chặn câu hỏi, không phụ thuộc S.tb */
+  streak(n,thuong=''){document.querySelector('.chuoi')?.remove();const e=document.createElement('div');e.className='chuoi';e.setAttribute('role','status');e.innerHTML=`<b>${n} in a row!</b><span>Đúng ${n} câu liền${thuong?': '+thuong:''}</span>`;document.body.append(e);setTimeout(()=>e.remove(),2400)},
   tell(vi){return cur=cur.then(()=>note('tell',`<div><p>${vi}</p>%</div>`,4000,1))},done:()=>cur,
   /* xu bay từ a tới b */
   coins(a,b,n=10){if(calm)return;const [x0,y0]=a,[x1,y1]=mid(b);for(let i=0;i<n;i++){const c=document.createElement('i');c.className='flycoin';document.body.append(c);const dx=R(-70,70),dy=R(-90,-20);
@@ -1880,8 +1884,9 @@ const gearPower=()=>Math.min(10,(S.buy||{})[MAP.chapter()]||0),bought=()=>{const
 /* Luật thưởng phạt theo 4 bậc: chương 1-3, 4-6, 7-9, 10-12.
    w1 sai 1 câu, w3 phạt thêm khi sai 3 câu liền, w5 phạt thêm mỗi khi đủ 5 câu sai; ck và lai: số câu cần đúng ở vòng chốt lần đầu và lần làm lại.
    b1, b3, b5: % máu mất ở boss; bh: % máu được cộng ở mốc đúng 3, 5, 7 câu liền; sac: giá một lần sạc lực chiến */
-const LUAT=[{w1:5,w3:10,w5:5,ck:3,lai:3,b1:[8,10,12],b3:10,b5:10,bh:[5,10,15],sac:100},{w1:6,w3:15,w5:10,ck:4,lai:3,b1:[10,12,15],b3:15,b5:15,bh:[5,10,10],sac:150},{w1:7,w3:20,w5:10,ck:4,lai:4,b1:[12,15,18],b3:15,b5:15,bh:[5,5,10],sac:200},{w1:8,w3:20,w5:15,ck:4,lai:4,b1:[15,18,20],b3:20,b5:20,bh:[5,5,10],sac:250}];
-const luat=(c=NODE.chapterId)=>LUAT[Math.min(3,(c-1)/3|0)],MOC=[0,0,0,5,0,5,0,10],TH=[0,0,0,5,0,10,0,15],mocOf=n=>(n-1)%7+1;
+const LUAT=[{w1:5,w3:10,w5:5,ck:3,lai:3,b1:[8,10,12],b3:10,b5:10,bh:[0,10,15],sac:100},{w1:6,w3:15,w5:10,ck:4,lai:3,b1:[10,12,15],b3:15,b5:15,bh:[0,10,10],sac:150},{w1:7,w3:20,w5:10,ck:4,lai:4,b1:[12,15,18],b3:15,b5:15,bh:[0,10,10],sac:200},{w1:8,w3:20,w5:15,ck:4,lai:4,b1:[15,18,20],b3:20,b5:20,bh:[0,10,10],sac:250}];
+const luat=(c=NODE.chapterId)=>LUAT[Math.min(3,(c-1)/3|0)],MOC=[0,0,0,5,0,5,0,10],TH=[0,0,0,5,0,10,0,15],HOI=[0,0,0,0,0,10,0,15],/* TH: xu ở bài học, HOI: máu ở bài học. Mốc 3 chỉ có xu */
+ quaChuoi=(h,x)=>[h&&`+${h} máu`,x&&`+${x} xu`].filter(Boolean).join(', '),mocOf=n=>(n-1)%7+1;
 /* Sạc lực chiến bằng xu: +5 mỗi lần, tối đa 4 lần mỗi chương */
 const SACMAX=4,sacGia=()=>luat(MAP.chapter()).sac,sacCon=()=>SACMAX-(S.sac[MAP.chapter()]||0),sacMua=()=>{const c=MAP.chapter(),g=sacGia();if(sacCon()<1||S.coins<g)return false;S.coins-=g;S.sac[c]=(S.sac[c]||0)+1;save();return true};
 /* vá sao: hụt 2 lần cùng một bài thì lần sau được sai 3 câu */
@@ -2312,7 +2317,7 @@ async function games(){
   const id=ids[part],G=TRO[id],T=ids.length<2?N:part?N-Math.ceil(N/2):Math.ceil(N/2),build=G.type==='xay',goal=Math.min({'lap-rap':15,'leo-thap':14}[id]||99,Math.max(4,Math.round(T*(build?.5:.7)))),state={};let prog=0,done=false;
   $('#mname').textContent=(ids.length>1?`Trò ${part+1}/2: `:'')+G.name;HQ=[id,''];
   const hud=i=>{const x=Math.max(0,hp-100);$('#wv').textContent=`Câu ${i} trên ${N}`+(CK&&i>N-CHOT?` · Chốt ${cr}/${CK}`:'');$('#hpn').innerHTML=`Máu ${hp-x}${x?` <s>+${x}</s>`:''}`;$('#hpw').classList.toggle('ex',x>0);$('#hpx').style.width=x+'%';$('#hpx').textContent=x>9?'+'+x:'';$('#hpi').style.width=hp-x+'%';$('#hpi').className=hp>=80?'':hp>=50?'mid':'low';root.querySelectorAll('[data-hs]').forEach(e=>e.innerHTML=starSvg(hp>=+e.dataset.hs));$('#pts').textContent=pts;$('#prz').textContent=done?'Đã nhận thưởng':`Thưởng ${prog}/${goal}`};
-  hud(at+1);if(!part)await guide('chung');if(on())await guide(id);if(!on())return;
+  hud(at+1);
   for(let turn=1;turn<=T&&hp>0;turn++,at++){
    if(CK&&at===N-CHOT){list.splice(at,CHOT,...chotPlan(list,missed));Party.fanfare();stage.className='mstage';$('#wk').innerHTML='';
     stage.insertAdjacentHTML('beforeend',`<div class="mid"><div><h2>Vòng chốt!</h2>${heroCut()}<p>${CHOT} câu cuối hỏi lại từ mới của bài.</p><p><b>Đúng ít nhất ${CK} câu để qua bài.</b></p><button class="go big" id="nextm">Bắt đầu</button></div></div>`);
@@ -2342,8 +2347,8 @@ async function games(){
      if(k==='g'){const g=$('#gp');g.textContent=t;g.classList.add('got')}
      if(CK&&at>=N-CHOT)good?cr++:cw.push(t);if(good){first++;bad=0;k==='s'?lastL.then(()=>on()&&say(t)):say(t);clearOne(t,k)}else{bad++;sai++;missed.add(t);if(!AGAIN||k)miss(t,k)}
      return res},
-    score:(x=50,y=35)=>{if(scored||!res?.good)return;scored=1;cb++;const g=pay+(cb>=3?5:0);pts+=g;yes();pop(`+${g}${cb>=3?` <small>chuỗi ${cb}</small>`:''}`,x,y);if(!done&&++prog>=goal)done=true;const m=mocOf(cb),mx=AGAIN?0:TH[m];if(PT){if(cb%5===0)Party.praise(cb+' in a row!','Đúng '+cb+' câu liên tiếp',900)}
-     else if(TH[m]){const h=Math.min(130,hp+TH[m])-hp,w=[h&&`+${h} máu`,mx&&`+${mx} xu`].filter(Boolean).join(', ');hp+=h;bonus+=mx;if(m>3)Party.praise(cb+' in a row!',`Đúng ${cb} câu liền${w?': '+w:'!'}`,900);else if(w)setTimeout(()=>on()&&stage.isConnected&&pop(w,x>60?30:60,55),350)}hud(at+1)},
+    score:(x=50,y=35)=>{if(scored||!res?.good)return;scored=1;cb++;const g=pay+(cb>=3?5:0);pts+=g;yes();pop(`+${g}${cb>=3?` <small>chuỗi ${cb}</small>`:''}`,x,y);if(!done&&++prog>=goal)done=true;const m=mocOf(cb),mx=AGAIN?0:TH[m];if(PT){if(TH[m])Party.streak(cb)}
+     else if(TH[m]){const h=Math.min(130,hp+HOI[m])-hp;hp+=h;bonus+=mx;Party.streak(cb,quaChuoi(h,mx))}hud(at+1)},
     hurt:(x=8,y=22)=>{if(hurted||!res||res.good)return;hurted=1;cb=0;const w3=!PT&&!SOFT&&bad>2?R.w3:0,w5=!PT&&!SOFT&&sai%5===0?R.w5:0,loss=BITE+w3+w5;why=(w3?` Sai 3 câu liền nên mất thêm ${w3}.`:'')+(w5?` Đã sai ${sai} câu nên mất thêm ${w5}.`:'');if(bad>2)bad=0;lost=loss;hp=Math.max(0,hp-loss);if(build&&!done&&prog>0)prog--;boom();stage.classList.add('ouch');setTimeout(()=>stage.classList.remove('ouch'),320);pop('-'+loss+(w3?' <small>sai 3 câu liền</small>':w5?` <small>sai ${sai} câu</small>`:''),x,y,'bad');hud(at+1)}};
    await G.turn(q,stage,api);if(!on())return;
    res.good?api.score():api.hurt();
@@ -2377,7 +2382,7 @@ async function mission(rv){
   while(q.length){
    const it=q.shift(),r=await askOne(it,pool,it.again?'Câu này bé đã sai. Nghe thật kỹ nhé!':'',me);if(!r)return;
    if(!it.again)count(it.t,r.good,it.k);
-   if(r.good){yes();ok++;streak++;Party.burst($('.right')||$('#q'),streak%5?14:40);if(streak%5===0)Party.praise(streak+' in a row!','Đúng '+streak+' câu liên tiếp',900);const g=rv?pay:it.again?5:pay;pend+=g;if(!it.again)first++;$('#m').innerHTML=`<span class="good">Đúng rồi! +${g} xu</span>`}
+   if(r.good){yes();ok++;streak++;Party.burst($('.right')||$('#q'),streak%5?14:40);if(TH[mocOf(streak)])Party.streak(streak);const g=rv?pay:it.again?5:pay;pend+=g;if(!it.again)first++;$('#m').innerHTML=`<span class="good">Đúng rồi! +${g} xu</span>`}
    else{streak=0;no();missed.add(it.t);const l=rv?0:Math.min(5,pend);pend-=l;if(!rv&&!it.again)miss(it.t,it.k);q.push({t:it.t,k:it.k==='b'?'a':it.k==='e'?fit(it.t,'d'):it.k,again:1});$('#m').innerHTML=`<span class="bad">Sai rồi${l?', trừ '+l+' xu':''}. “${it.t}” là ${vi(it.t)}. Câu này sẽ quay lại.</span>`}
    $('#pend').textContent=pend;$('#cnt').textContent=ok+'/'+total;$('#pg').style.width=ok/total*100+'%';
    await wait(r.good?800:500);if(me!==run)return;
@@ -2442,8 +2447,8 @@ async function evolve(me){
 async function battle(){
  bg('dau-truong'); Music.scene('boss');
  const me=++run,C=CHAPTERS[NODE.chapterId-1],rd=NODE.bossRound,w=C.bosses[rd-1],big=rd===C.bossPower.length,F={...FOES[w],p:C.bossPower[rd-1]},mp=power(),lim=limit(C.id,rd)+(S.losses>=3?3:0),QS=quiz(),LU=luat(),pc=x=>Math.round(mp*x/100),SOFT=S.losses>1;let hp=mp,fp=F.p,combo=0,qi=0,right=0,bad=0,sai=0,bonus=0;NEAR=.4+.5*hard();
- app.innerHTML=`<div class="play"><div class="arena"><div class="f me" id="me"><h3><span>Robot của bé</span><span id="h1">${mp}</span></h3><div class="bar" id="bw"><i id="b1"></i><u id="bx"></u></div>${mine()}</div><div class="f foe" id="foe"><h3><span>${F.n}</span><span id="h2">${F.p}</span></h3><div class="bar"><i id="b2"></i></div>${robot(F.o,F.c,F.n)}</div></div><div class="panel" id="bp"><div style="text-align:center"><h2>Sẵn sàng chưa?</h2>${mute()}<p style="margin:10px auto 16px;max-width:52ch">Trận đấu có ${QB} câu, mỗi câu ${lim} giây. Robot còn máu sau câu cuối là thắng. Đúng 3, 5, 7 câu liền thì được thêm máu và xu. ${SOFT?'Lần này sai nhiều cũng không bị phạt thêm.':'Sai 3 câu liền, hoặc sai đủ 5 câu, thì mất thêm máu.'}</p><div class="row" style="justify-content:center"><button data-act="home">Về bản đồ</button><button class="go big" id="fight">Vào trận</button></div></div></div></div>`;
- HQ=['boss',robot(F.o,F.c,F.n)];await guide(...HQ);if(me!==run)return;
+ app.innerHTML=`<div class="play"><div class="arena"><div class="f me" id="me"><h3><span>Robot của bé</span><span id="h1">${mp}</span></h3><div class="bar" id="bw"><i id="b1"></i><u id="bx"></u></div>${mine()}</div><div class="f foe" id="foe"><h3><span>${F.n}</span><span id="h2">${F.p}</span></h3><div class="bar"><i id="b2"></i></div>${robot(F.o,F.c,F.n)}</div></div><div class="panel" id="bp"><div style="text-align:center"><h2>Sẵn sàng chưa?</h2>${mute()}<p style="margin:10px auto 16px;max-width:52ch">Trận đấu có ${QB} câu, mỗi câu ${lim} giây. Robot còn máu sau câu cuối là thắng. Đúng 3 câu liền được xu. Đúng 5 hoặc 7 câu liền được cả xu và máu. ${SOFT?'Lần này sai nhiều cũng không bị phạt thêm.':'Sai 3 câu liền, hoặc sai đủ 5 câu, thì mất thêm máu.'}</p><div class="row" style="justify-content:center"><button data-act="home">Về bản đồ</button><button class="go big" id="fight">Vào trận</button></div></div></div></div>`;
+ HQ=['boss',robot(F.o,F.c,F.n)];
  await new Promise(r=>$('#fight').onclick=r);if(me!==run)return;
  const {now,old}=known(NODE),pool=[...old,...now];
  /* who: bên trúng đòn; mv: chiêu; soft: boss phản đòn sau câu đúng, robot giơ khiên đỡ nên không mất máu */
@@ -2477,7 +2482,7 @@ async function battle(){
   document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
   const good=got===id;count(id,good,k);reveal(id,'right');$('#w').textContent=id;
   /* mỗi câu đúng trừ 1/15 máu boss; hết 15 câu mà robot còn máu thì đòn cuối hạ boss */
-  if(good){bad=0;clearOne(id,k);right++;Party.burst($('.opt.right'),12);combo++;const m=mocOf(combo),x=MOC[m],d=end?fp:Math.round(F.p/QB);yes();fp-=d;$('#m').innerHTML=`<span class="good">${end?'Đòn kết liễu!':x?`Đúng ${combo} câu liền! Thêm ${pc(LU.bh[(m-3)/2])} máu${AGAIN?'':` và ${x} xu`}.`:'Trúng đòn!'}</span>`;await hurt('foe',d,x||end?SUPER:HM);if(me!==run)return;if(x){hp=Math.min(mp+pc(20),hp+pc(LU.bh[(m-3)/2]));if(!AGAIN)bonus+=x}bars();await wait(x?1600:900);if(me!==run)return;if(!end){$('#m').innerHTML='<span class="good">Boss phản đòn. Robot giơ khiên đỡ được!</span>';await hurt('me',0,VM,1);if(me!==run)return;await wait(900)}}
+  if(good){bad=0;clearOne(id,k);right++;Party.burst($('.opt.right'),12);combo++;const m=mocOf(combo),x=MOC[m],mh=x?pc(LU.bh[(m-3)/2]):0,d=end?fp:Math.round(F.p/QB);yes();fp-=d;$('#m').innerHTML=`<span class="good">${end?'Đòn kết liễu!':'Trúng đòn!'}</span>`;await hurt('foe',d,x||end?SUPER:HM);if(me!==run)return;if(x){const h0=hp;hp=Math.max(hp,Math.min(mp+pc(20),hp+mh));if(!AGAIN)bonus+=x;Party.streak(combo,quaChuoi(hp-h0,AGAIN?0:x))}bars();await wait(x?1600:900);if(me!==run)return;if(!end){$('#m').innerHTML='<span class="good">Boss phản đòn. Robot giơ khiên đỡ được!</span>';await hurt('me',0,VM,1);if(me!==run)return;await wait(900)}}
   else{combo=0;bad++;sai++;const w3=!SOFT&&bad>2?pc(LU.b3):0,w5=!SOFT&&sai===5?pc(LU.b5):0,loss=pc(LU.b1[rd-1])+w3+w5;if(bad>2)bad=0;no();if(!AGAIN)miss(id,k);if(got)reveal(got,'wrong');$('#m').innerHTML=`<span class="bad">${got?'Sai rồi':'Hết giờ'}. “${id}” là ${vi(id)}.</span>`;await hurt('me',loss,VM);if(me!==run)return;hp-=loss;bars();await wait(S.tb?700:1700);if(me!==run)return;await wrongCard(id,()=>me===run,{msg:`${got?'Sai rồi':'Hết giờ'}. Robot mất ${loss} máu.${w3?` Sai 3 câu liền nên mất thêm ${w3}.`:''}${w5?` Đã sai 5 câu nên mất thêm ${w5}.`:''}`});if(me!==run)return;
    if(end&&hp>0){$('#m').innerHTML='<span class="good">Robot trụ đủ 15 câu. Đòn kết liễu!</span>';await hurt('foe',fp,SUPER);if(me!==run)return;fp=0;bars();await wait(900)}}
   if(me!==run)return;
@@ -2567,7 +2572,7 @@ function pMini(){
  $('#pch').onchange=e=>{PCH=+e.target.value;const y=root.scrollTop;pMini();root.scrollTop=y}}
 function pSet(){shell('<section class="panel ph" id="pset"></section>');MAP.settings($('#pset'))}
 /* ---------- Hướng dẫn chơi ----------
-   Hiện trước khi vào trò. S.hd[id]: số lần đã đọc, -1 là không hiện lại. Lần đầu chờ S.hds giây (0 là tắt hẳn, -1 là không chờ), các lần sau 3 giây.
+   Không tự hiện trước trò nữa (Dave bỏ ngày 30/12).
    Nút ? trong lúc chơi mở lại hướng dẫn và dừng đồng hồ. */
 const HDON=()=>!!document.querySelector('.hd,.und');
 const HD=(()=>{
@@ -2588,7 +2593,7 @@ const HD=(()=>{
  const step=(x,y)=>`<rect x="${x}" y="${y}" width="56" height="9" rx="3" fill="#8a5a36" ${L}/>`,A=TROART,car=(x,y,d)=>at(A.dxCar({head:()=>''},d).split('</svg>')[0]+'</svg>',x,y,56,78)+`<circle cx="${x+28}" cy="${y+42}" r="15" fill="#dff1ff"/>`+at(heroCut(1),x+14,y+28,28,28),wall=(x,y,w=54)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="34" rx="6" fill="#ffc93c" ${L}/><path d="M${x-w/2+8} ${y+32}l12 -30M${x-w/2+26} ${y+32}l12 -30" stroke="#33172f" stroke-width="6"/>`;
  return {
  chung:{n:'Luật chung',g:'Giữ máu và nhớ từ mới',s:()=>[
-  ['ok','Đúng 3, 5, 7 câu liền','Thêm máu và xu, càng liền càng nhiều',[0,1,2,3,4,5,6].map(i=>`<circle cx="${22+i*26}" cy="40" r="${i%2||!i?9:12}" fill="${i%2||!i?'#1f9d6a':'#ffc93c'}" ${L}/><path d="M${17+i*26} 40l4 4 7-8" fill="none" stroke="${i%2||!i?'#fff':'#33172f'}" stroke-width="3.5"/>`).join('')+`<rect x="14" y="78" width="124" height="18" rx="9" fill="#23a566" ${L}/><path d="M138 77H176a10 10 0 0 1 0 20H138" fill="#cfe8d6" stroke="#1f9d6a" stroke-width="3" stroke-dasharray="6 4"/><text x="160" y="92" font-size="13">+10</text>`],
+  ['ok','Đúng 3, 5, 7 câu liền','3 câu: xu. 5 và 7 câu: xu và máu',[0,1,2,3,4,5,6].map(i=>`<circle cx="${22+i*26}" cy="40" r="${i%2||!i?9:12}" fill="${i%2||!i?'#1f9d6a':'#ffc93c'}" ${L}/><path d="M${17+i*26} 40l4 4 7-8" fill="none" stroke="${i%2||!i?'#fff':'#33172f'}" stroke-width="3.5"/>`).join('')+`<rect x="14" y="78" width="124" height="18" rx="9" fill="#23a566" ${L}/><path d="M138 77H176a10 10 0 0 1 0 20H138" fill="#cfe8d6" stroke="#1f9d6a" stroke-width="3" stroke-dasharray="6 4"/><text x="160" y="92" font-size="13">+10</text>`],
   ['no','Sai','Mất máu. Sai 3 câu liền hoặc đủ 5 câu: mất thêm',hp(34,.55,'#f0a21c')+`<text x="100" y="98" font-size="34" fill="#cf2f36">− máu</text>`],
   ['st','Còn 80 máu: 3 sao','5 câu cuối là vòng chốt từ mới',star(56,58,2.2)+star(100,46,2.6)+star(144,58,2.2)+hp(98,.8,'#23a566')]]},
  'lap-rap':{g:'Lắp xong một robot',s:()=>[
@@ -2617,20 +2622,14 @@ const HD=(()=>{
   ['no','Sai','Robot xấu tới cắn',me(14,22,64,100)+at(bot(0,0),92,8,54,60)+at(bot(1,1),128,64,54,60)+pow(66,30,'CẮN!')]]},
  boss:{n:'Đấu boss',g:'Còn máu sau 15 câu là thắng',s:foe=>[
   ['ok','Đúng','Robot đánh boss',me(4,22,72,104)+at(foe,112,14,84,112)+boom(118,60,.75)],
-  ['st','Đúng 3, 5, 7 câu liền','Thêm máu và xu',me(66,4,68,86)+hp(102,.9,'#23a566')],
+  ['st','Đúng 3, 5, 7 câu liền','3 câu: xu. 5 và 7 câu: xu và máu',me(66,4,68,86)+hp(102,.9,'#23a566')],
   ['no','Sai hoặc hết giờ','Mất máu. Sai 3 câu liền: mất thêm',me(4,22,72,104)+at(foe,112,14,84,112)+boom(62,62,.75)]]}
  }})();
-/* view: mở lại bằng nút ?, đóng được ngay */
-async function guide(id,foe='',view){
- const G=HD[id];if(!G||HDON()||!view&&(!S.hds||S.hd[id]<0))return;
- const me=run,T=view?0:S.hds<0?0:S.hd[id]?Math.min(3,S.hds):S.hds,mark={ok:'✓',no:'×',st:'★','':'1'};
- app.insertAdjacentHTML('beforeend',`<div class="hd" role="dialog" aria-label="Cách chơi"><div class="hdc"><h2>${G.n||TRO[id].name}</h2><p>${G.g}</p><div class="hds">${G.s(foe).map(([c,t,d,p],i)=>`<div class="hdp ${c}${T?'':' on'}" data-i="${i}"><svg viewBox="0 0 200 130" aria-hidden="true">${p}</svg><b>${c?`<i>${mark[c]}</i>`:''}${t}</b><span>${d}</span></div>`).join('')}</div><div class="row hdr">${view?'':'<button id="hdno" disabled>Không hiện lại</button>'}<button class="go big" id="hdok" ${T?'disabled':''}>Understand</button></div></div></div>`);
- const box=$('.hd'),ok=$('#hdok'),nb=$('#hdno');let left=T,hide=0,done=0;
- const pr=new Promise(r=>{ok.onclick=()=>{done=1;r()};if(nb)nb.onclick=()=>{hide=1;done=1;r()}});
- (async()=>{const ps=[...box.querySelectorAll('.hdp')];
-  while(left>0&&!done&&box.isConnected){ps.forEach((e,i)=>e.classList.toggle('on',(T-left)>=i*T/3-.01));ok.textContent=`Đọc nhé, ${left}`;await wait(1000);if(!document.hidden)left--}
-  ps.forEach(e=>e.classList.add('on'));ok.textContent='Understand';ok.disabled=false;if(nb)nb.disabled=false})();
- await pr;box.remove();if(me!==run)return;if(!view){S.hd[id]=hide?-1:(S.hd[id]||0)+1;save()}
+/* chỉ mở bằng nút ? trong lúc chơi, đóng được ngay */
+async function guide(id,foe=''){
+ const G=HD[id];if(!G||HDON())return;const mark={ok:'✓',no:'×',st:'★','':'1'};
+ app.insertAdjacentHTML('beforeend',`<div class="hd" role="dialog" aria-label="Cách chơi"><div class="hdc"><h2>${G.n||TRO[id].name}</h2><p>${G.g}</p><div class="hds">${G.s(foe).map(([c,t,d,p],i)=>`<div class="hdp ${c} on" data-i="${i}"><svg viewBox="0 0 200 130" aria-hidden="true">${p}</svg><b>${c?`<i>${mark[c]}</i>`:''}${t}</b><span>${d}</span></div>`).join('')}</div><div class="row hdr"><button class="go big" id="hdok">Understand</button></div></div></div>`);
+ const box=$('.hd');$('#hdok').onclick=()=>box.remove();
 }
 
 /* ---------- Sự kiện ---------- */
@@ -2921,7 +2920,7 @@ const lockNow=async()=>{needLock=false;shut();return Game.lock().then(render)};
 setInterval(()=>{if(needLock&&!busy&&!sliding&&!$id('game').classList.contains('open')&&!$id('khoa').classList.contains('open'))lockNow()},500);
 /* ---------- Cài đặt ---------- */
 function settings(){const c=Game.cfg,sw=(k,t)=>`<div class="set"><b>${t}</b><button class="sw" role="switch" aria-checked="${c[k]}" data-sw="${k}" aria-label="${t}"><i></i><span>${c[k]?'Bật':'Tắt'}</span></button></div>`;
- sheet(`<div class="cen"><h2>Cài đặt</h2>${sw('music','Nhạc nền')}<div class="set ${c.music?'':'dim'}"><b>Âm lượng nhạc</b><div class="seg">${['Nhỏ','Vừa','Lớn'].map((t,i)=>`<button data-vol="${i+1}" aria-pressed="${c.vol===i+1}" ${c.music?'':'disabled'}>${t}</button>`).join('')}</div></div>${sw('sfx','Tiếng động')}<p class="sm">Nhạc tự nhỏ lại khi game đọc từ tiếng Anh.</p><p class="sm">Bản 18 · ${innerWidth}x${innerHeight} · ${$id('mapv').offsetHeight}/${screen.height} · ${getComputedStyle($id('bar')).paddingTop}</p></div>`);
+ sheet(`<div class="cen"><h2>Cài đặt</h2>${sw('music','Nhạc nền')}<div class="set ${c.music?'':'dim'}"><b>Âm lượng nhạc</b><div class="seg">${['Nhỏ','Vừa','Lớn'].map((t,i)=>`<button data-vol="${i+1}" aria-pressed="${c.vol===i+1}" ${c.music?'':'disabled'}>${t}</button>`).join('')}</div></div>${sw('sfx','Tiếng động')}<p class="sm">Nhạc tự nhỏ lại khi game đọc từ tiếng Anh.</p><p class="sm">Bản 19 · ${innerWidth}x${innerHeight} · ${$id('mapv').offsetHeight}/${screen.height} · ${getComputedStyle($id('bar')).paddingTop}</p></div>`);
  const B=$id('sheetBody');B.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{Game.setCfg(b.dataset.sw,!c[b.dataset.sw]);settings()});B.querySelectorAll('[data-vol]').forEach(b=>b.onclick=()=>{Game.setCfg('vol',+b.dataset.vol);settings()})}
 $id('setBtn').onclick=()=>{if(!busy)settings()};
 /* sao lưu tiến độ */
@@ -2930,10 +2929,8 @@ const saveBox=out=>{sheet(`<div class="cen"><h2>${out?'Sao lưu tiến độ':'N
  $id('jok').onclick=async()=>{if(!out)return importSave(x.value.trim());let ok=false;x.focus();x.select();x.setSelectionRange(0,x.value.length);try{ok=document.execCommand('copy')}catch(e){}if(!ok)try{await navigator.clipboard.writeText(x.value);ok=true}catch(e){}toast(ok?'Đã chép mã sao lưu':'Chưa chép được. Chạm giữ vào ô rồi chọn Sao chép')}};
 const importSave=t=>{let o;try{o=JSON.parse(t)}catch(e){}if(!o?.game?.stats||!(o.map?.i>=0))return toast('Mã này không phải mã sao lưu của game');Game.load(o.game);Game.save();M=upgradeSave(o.map);store();if(shutCh())view(front());setCh(M.v);sync();shut();backdrop();render();toast('Đã nhập tiến độ')};
 const adult=tab=>Game.parent(NODES[upIdx],tab).then(render);
-function setPage(E){E.innerHTML=(`<div class="cen"><label>Nhảy tới mốc <select id="jump">${NODES.map((n,i)=>`<option value="${i}" ${i===M.i?'selected':''}>${i+1}. ${n.type==='stage'?'Bài '+n.n+': ':n.type==='boss'?'Boss: ':''}${n.label}</option>`).join('')}</select></label><div class="row2"><button id="jgo">Nhảy tới mốc này</button></div><label>Thông báo cho bé <select id="jtb">${[[2,'Chờ bé bấm Understand'],[1,'Tự tắt sau vài giây'],[0,'Tắt thông báo']].map(([v,t])=>`<option value="${v}" ${Game.data().tb===v?'selected':''}>${t}</option>`).join('')}</select></label><label>Hướng dẫn chơi <select id="jhd">${[[5,'Bé phải đọc 5 giây'],[8,'Bé phải đọc 8 giây'],[12,'Bé phải đọc 12 giây'],[-1,'Không bắt chờ'],[0,'Tắt hướng dẫn']].map(([v,t])=>`<option value="${v}" ${Game.data().hds===v?'selected':''}>${t}</option>`).join('')}</select></label><div class="row2"><button id="jhr">Hiện lại mọi hướng dẫn</button></div><div class="row2"><button id="jex">Xuất sao lưu</button><button id="jim">Nhập sao lưu</button></div><div class="row2"><button id="jmk">Đổi mật khẩu phụ huynh</button></div><div class="row2"><button id="jco">Thêm 500 xu</button><button id="jrs">Xóa tiến độ</button></div></div>`);
+function setPage(E){E.innerHTML=(`<div class="cen"><label>Nhảy tới mốc <select id="jump">${NODES.map((n,i)=>`<option value="${i}" ${i===M.i?'selected':''}>${i+1}. ${n.type==='stage'?'Bài '+n.n+': ':n.type==='boss'?'Boss: ':''}${n.label}</option>`).join('')}</select></label><div class="row2"><button id="jgo">Nhảy tới mốc này</button></div><label>Thông báo cho bé <select id="jtb">${[[2,'Chờ bé bấm Understand'],[1,'Tự tắt sau vài giây'],[0,'Tắt thông báo']].map(([v,t])=>`<option value="${v}" ${Game.data().tb===v?'selected':''}>${t}</option>`).join('')}</select></label><div class="row2"><button id="jex">Xuất sao lưu</button><button id="jim">Nhập sao lưu</button></div><div class="row2"><button id="jmk">Đổi mật khẩu phụ huynh</button></div><div class="row2"><button id="jco">Thêm 500 xu</button><button id="jrs">Xóa tiến độ</button></div></div>`);
  $id('jtb').onchange=e=>{Game.data().tb=+e.target.value;Game.save();toast('Đã lưu')};
- $id('jhd').onchange=e=>{Game.data().hds=+e.target.value;Game.save();toast('Đã lưu')};$id('jhr').onclick=()=>{Game.data().hd={};Game.save();toast('Đã bật lại mọi hướng dẫn')};
- 
  $id('jmk').onclick=()=>askAdult(true);
  $id('jex').onclick=()=>{Game.leave();saveBox(true)};$id('jim').onclick=()=>{Game.leave();saveBox(false)};
  $id('jgo').onclick=()=>{jumpTo(+$id('jump').value);Game.leave()};
