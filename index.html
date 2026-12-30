@@ -59,7 +59,7 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #sheet{position:fixed;inset:0;z-index:50;background:rgba(40,14,36,.6);display:none;place-items:center;padding:16px}#sheet.open{display:grid}
 #card{position:relative;width:min(600px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--cream);border-radius:22px;padding:22px;box-shadow:0 10px 0 rgba(51,23,47,.5);animation:slam .3s cubic-bezier(.2,1.4,.4,1)}
 #card>.x{position:absolute;right:12px;top:12px;width:52px;height:52px;border-radius:14px;background:#f0dccb;font:700 26px/1 system-ui;z-index:2}
-.cen{text-align:center;display:grid;gap:12px;justify-items:center}.cen h2{margin:0;font-size:30px;line-height:1.1;padding:0 50px}.cen p{margin:0;max-width:44ch}.cen .sm{font-size:14px}
+.cen{text-align:center;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}.cen h2{margin:0;font-size:30px;line-height:1.1;padding:0 50px}.cen p{margin:0;max-width:44ch}.cen .sm{font-size:14px}
 .cta{min-height:60px;padding:0 36px;border-radius:16px;background:#1d55c4;color:#fff;font-size:21px;font-weight:800;box-shadow:0 6px 0 #123a8b}.cta.red{background:#cf2f36;box-shadow:0 6px 0 #8f1c22}.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #123a8b}
 .minis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.minis button{width:118px;background:#fff;border-radius:12px;padding:8px;border:3px solid #f0d5c0}.minis svg{width:100%;height:58px;display:block}.minis b{font:700 16px/1.2 "Chakra Petch",sans-serif}
 .who svg{height:190px}.vs{display:flex;align-items:flex-end;gap:14px;justify-content:center}.vs>div{width:180px;display:grid;justify-items:center}.vs>div>svg,.vs img{height:180px;max-width:100%;object-fit:contain}.vs strong{font:700 34px/1 "Chakra Petch",sans-serif;color:#cf2f36;padding-bottom:90px}.vs b{font:700 24px/1.2 "Chakra Petch",sans-serif;display:flex;align-items:center}.vs b svg{width:22px;height:22px}.vs span{font-size:14px}
@@ -76,7 +76,7 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 @keyframes floaty{50%{transform:translateY(-6px)}}@keyframes hit{40%{transform:translateY(9px)}}@keyframes jet{to{transform:scaleY(.6)}}@keyframes beam{to{opacity:.45}}@keyframes power{to{transform:scale(1.15);filter:brightness(1.7)}}
 @keyframes slam{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}@keyframes fadein{from{opacity:0}}
 @media(orientation:portrait){#bar{flex-wrap:wrap}#prog{order:9;flex-basis:100%}#shopBtn{margin-left:auto}}
-@media(max-width:560px){#shopBtn span{display:none}.vs strong{font-size:22px}}
+.minis b.dai{font-size:13px}@media(max-width:560px){.vs{gap:4px;width:100%}.vs>div{flex:1 1 0;width:auto;min-width:0}.vs>div>svg,.vs img{height:150px}#shopBtn span{display:none}.vs strong{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* thanh test, chỉ có ở draft */
@@ -358,6 +358,8 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #game .tabs button{padding:8px;font-size:15px}
 #game .slot{width:40px;height:50px;font-size:26px}
 #game .slot.fix{width:26px}
+#game .spell .slots[style]{gap:4px;flex-wrap:nowrap}
+#game .spell .slots[style] .slot{width:min(40px,calc((100vw - 60px)/var(--n) - 4px));font-size:min(26px,calc((100vw - 60px)/var(--n) - 2px));border-width:3px}
 #game .key{width:48px;height:50px}
 #game .hub.sh{grid-template-columns:minmax(0,1fr)}
 #game .wares{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -989,7 +991,9 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #game .clk b{min-width:30px;text-align:center}
 #game .clk.low{background:#fde2df;animation:clk .5s infinite alternate}
 @keyframes clk{to{transform:scale(1.08)}}
-#game .lt em{font-style:normal;font-weight:600;font-size:15px}
+#game .lt{gap:10px}
+#game .lt b{white-space:nowrap;flex:none}
+#game .lt em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:600;font-size:15px}
 #game .prz{white-space:nowrap}
 #game .mid{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(51,23,47,.55);padding:12px}
 #game .mid>div{background:var(--paper);border-radius:22px;padding:22px 34px;text-align:center;display:grid;gap:10px;justify-items:center;max-width:560px;animation:midin .4s}
@@ -1002,6 +1006,10 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #game .whead .life{order:9;flex:1 1 100%}
 }
 #game .lt-me>svg{transform:scale(1.5);transform-origin:50% 100%}
+@media(max-width:560px){#game .lr-lbl{white-space:normal!important;text-align:center;line-height:1.15;font-size:13px!important;padding:2px 4px!important}
+#game .lt{font-size:14px;gap:6px}
+#game .lt em{font-size:13px}
+}
 #game{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:none;touch-action:manipulation}#game.open{display:block}
 #game main{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
 #game .opts.l4x{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#game .opts.l4x .opt svg{height:clamp(80px,14vh,130px)}#game .stars{display:flex;gap:8px;justify-content:center}
@@ -2095,7 +2103,7 @@ const cauOps=(t,pool)=>{const cat=CATS.find(c=>c.includes(t)),r=[t];for(const x 
 /* ---------- Kho linh kiện ---------- */
 let KCH=0;
 function parts(){run++;KCH=KCH||MAP.view();const ws=CHAPTERS[KCH-1].stages.flatMap(s=>s.words),all=Object.keys(S.srs).filter(isW),n=k=>all.filter(w=>partOf(w)===k).length,d=dueList().length;
- app.innerHTML=top('Kho linh kiện')+`<div class="panel kho"><div class="row khoh"><span class="pk sang">Sáng ${n('sang')}</span><span class="pk ri">Rỉ ${n('ri')}</span><span class="pk vang">Vàng ${n('vang')}</span><button class="go big" data-act="quick" ${all.length?'':'disabled'}>Ôn nhanh ${QUICKN} câu</button></div><p>${d?`Có ${d} linh kiện bị rỉ. Ôn đúng thì sáng lại.`:'Chưa có linh kiện nào bị rỉ.'} Linh kiện sáng giúp robot thêm ${partPower()}/20 lực chiến.</p><div class="row"><button data-kho="${KCH-1}" ${KCH<2?'disabled':''}>‹</button><b>Chương ${KCH}: ${CHAPTERS[KCH-1].name}</b><button data-kho="${KCH+1}" ${KCH>11?'disabled':''}>›</button></div><div class="khog">${ws.map(w=>{const p=partOf(w);return `<button class="pk ${p}" ${p?`data-say="${w}"`:'disabled'}>${p?pic(w,1):'<i>?</i>'}<b>${p?w:'···'}</b></button>`}).join('')}</div></div>`}
+ app.innerHTML=top('Kho linh kiện')+`<div class="panel kho"><div class="row khoh"><span class="pk sang">Sáng ${n('sang')}</span><span class="pk ri">Rỉ ${n('ri')}</span><span class="pk vang">Vàng ${n('vang')}</span><button class="go big" data-act="quick" ${all.length?'':'disabled'}>Ôn nhanh ${QUICKN} câu</button></div><p>${d?`Có ${d} linh kiện bị rỉ. Ôn đúng thì sáng lại.`:'Chưa có linh kiện nào bị rỉ.'} Linh kiện sáng giúp robot thêm ${partPower()}/20 lực chiến.</p><div class="row"><button style="min-width:48px" data-kho="${KCH-1}" ${KCH<2?'disabled':''}>‹</button><b>Chương ${KCH}: ${CHAPTERS[KCH-1].name}</b><button style="min-width:48px" data-kho="${KCH+1}" ${KCH>11?'disabled':''}>›</button></div><div class="khog">${ws.map(w=>{const p=partOf(w);return `<button class="pk ${p}" ${p?`data-say="${w}"`:'disabled'}>${p?pic(w,1):'<i>?</i>'}<b>${p?w:'···'}</b></button>`}).join('')}</div></div>`}
 /* ---------- Bài kiểm tra từ cũ, bước cuối trước khi lên cấp ---------- */
 const EXN=12;
 function examPlan(){const T=today(),X=S.ex??={n:0,w:{},last:[]};let P=Object.keys(S.srs).filter(w=>isW(w)&&S.srs[w].f<=T-3);if(P.length<EXN)P=Object.keys(S.srs).filter(isW);
@@ -2140,12 +2148,12 @@ function draw(q,pool,hint){
  const head=tr?`<div class="ask">${q.k==='g'?cauHtml(q.t):`${q.k==='s'||q.k==='e'&&SYN.has(q.t)?`<button class="go say" data-say="${q.t}">${spk}Nghe</button>`:''}<span class="vn">${vi(q.t)}</span>`}<span class="word" id="w" hidden></span></div>`:`<div class="ask"><button class="go big say" data-say="${q.t}">${spk}Nghe lại</button><span class="word" id="w">${v?'':ask}</span></div>`;
  let body;
  if(q.k==='b'){q.show??=Math.random()<.5?q.t:choices(q.t,pool).find(x=>x!==q.t);body=`<div class="tf"><div class="opt" id="tf">${pic(q.show)}<b></b></div><div><button class="yes" data-pick="yes">Đúng</button><button class="nope" data-pick="no">Sai</button></div></div>`}
- else if(q.k==='s'){body=`<div class="spell"><div class="slots ss">${slotsS(q.t)}</div><div class="keys"><div>${tilesS(q.t)}</div></div></div>`;TYPE=typeS(q.t)}
+ else if(q.k==='s'){body=`<div class="spell"><div class="slots ss" style="--n:${q.t.length}">${slotsS(q.t)}</div><div class="keys"><div>${tilesS(q.t)}</div></div></div>`;TYPE=typeS(q.t)}
  else if(q.k==='d'||q.k==='e'){
   const L=[...q.t],at=L.map((_,i)=>i).filter(i=>L[i]!==' '),gap=q.k==='e'?at:mix(at).slice(0,at.length>3?2:1).sort((a,b)=>a-b),need=gap.map(i=>L[i].toLowerCase());
   const board=false,extra=mix([...ABC].filter(c=>!L.includes(c))).slice(0,q.k==='e'?2:3);
   const key=(c,i)=>`<button class="key" data-key="${c}" data-k="${i}">${c}</button>`;
-  body=`<div class="spell">${q.k==='d'?q.np?`<span class="vn">${vi(q.t)}</span>`:`<div class="spic">${pic(q.t,1)}</div>`:''}<div class="slots">${L.map((c,i)=>c===' '?'<i class="sp"></i>':gap.includes(i)?`<button class="slot" data-slot="${i}"></button>`:`<span class="slot fix">${c}</span>`).join('')}</div>
+  body=`<div class="spell">${q.k==='d'?q.np?`<span class="vn">${vi(q.t)}</span>`:`<div class="spic">${pic(q.t,1)}</div>`:''}<div class="slots" ${q.t.includes(' ')?'':`style="--n:${L.length}"`}>${L.map((c,i)=>c===' '?'<i class="sp"></i>':gap.includes(i)?`<button class="slot" data-slot="${i}"></button>`:`<span class="slot fix">${c}</span>`).join('')}</div>
   <div class="keys ${board?'board':''}">${board?KEYS.map(r=>`<div>${[...r].map(c=>key(c,c)).join('')}</div>`).join(''):`<div>${mix([...need,...extra]).map(key).join('')}</div>`}</div>
   <div class="row" style="justify-content:center"><button data-del>Xóa chữ</button><button class="go big" id="chk" disabled>Kiểm tra</button></div></div>`;
   TYPE={L,gap,got:gap.map(()=>null),board};
@@ -2265,7 +2273,7 @@ async function games(){
  const again3=(t,k)=>{const j=mix([3,4,5]).map(d=>at+d).find(j=>j<N-(CK?CHOT:0)&&!list[j].due&&!list[j].first&&!list[j].re&&list[j-1].t!==t&&list[j+1]?.t!==t);if(j)list[j]={t,k:easier(t,k),re:1}};
  for(let part=0;part<ids.length&&hp>0;part++){
   const id=ids[part],G=TRO[id],T=ids.length<2?N:part?N-Math.ceil(N/2):Math.ceil(N/2),build=G.type==='xay',goal=Math.min({'lap-rap':15,'leo-thap':14}[id]||99,Math.max(4,Math.round(T*(build?.5:.7)))),state={};let prog=0,done=false;
-  $('#mname').textContent=(ids.length>1?`Nhiệm vụ ${part+1}/2: `:'')+G.name;HQ=[id,''];
+  $('#mname').textContent=(ids.length>1?`Trò ${part+1}/2: `:'')+G.name;HQ=[id,''];
   const hud=i=>{const x=Math.max(0,hp-100);$('#wv').textContent=`Câu ${i} trên ${N}`+(CK&&i>N-CHOT?` · Chốt ${cr}/${CK}`:'');$('#hpn').innerHTML=`Máu ${hp-x}${x?` <s>+${x}</s>`:''}`;$('#hpw').classList.toggle('ex',x>0);$('#hpx').style.width=x+'%';$('#hpx').textContent=x>9?'+'+x:'';$('#hpi').style.width=hp-x+'%';$('#hpi').className=hp>=80?'':hp>=50?'mid':'low';root.querySelectorAll('[data-hs]').forEach(e=>e.innerHTML=starSvg(hp>=+e.dataset.hs));$('#pts').textContent=pts;$('#prz').textContent=done?'Đã nhận thưởng':`Thưởng ${prog}/${goal}`};
   hud(at+1);if(!part)await guide('chung');if(on())await guide(id);if(!on())return;
   for(let turn=1;turn<=T&&hp>0;turn++,at++){
@@ -2818,7 +2826,7 @@ function openNode(i){
  const n=NODES[i],s=st(i),again=s==='done',k3=M.stars[n.stageId]||0;
  if(s==='review')sheet(`<div class="cen"><h2>Ôn lại một chút nhé</h2><div class="who">${Game.mine()}</div><p>10 câu với những từ bé hay nhầm. Ôn xong thì được thử lại.</p><button class="cta red" data-go>Ôn lại</button></div>`);
  else if(n.type==='stage'&&s==='current'&&n.words.length&&Game.gate()){const g=Game.gate();sheet(`<div class="cen"><h2>${g==='on'?'Ôn nhanh trước nhé':'Hôm nay học đủ rồi!'}</h2><div class="who">${Game.mine()}</div><p>${g==='on'?`Có ${Game.due()} từ đến hạn ôn. Còn từ 20 từ trở xuống thì bài mới mở lại.`:`Bé đã xong ${Game.newToday()} bài từ mới. Mai học tiếp nhé. Hôm nay bé vẫn ôn nhanh, vá sao hoặc vào shop được.`}</p><button class="cta" data-quick>Ôn nhanh 12 câu</button></div>`)}
- else if(n.type==='stage')sheet(`<div class="cen"><small>Bài ${n.n} trên ${LESSONS.length}</small><h2>${n.label}</h2><div class="s3">${[1,2,3].map(q=>IC.star(q<=k3)).join('')}</div>${again&&k3<3?`<p>Bài vá sao: chỉ ${Game.PATCH} câu, sai tối đa ${Game.vaSai(n)} câu là đủ 3 sao.</p>`:''}${!again&&n.words.length?`<p>5 câu cuối là vòng chốt: đúng ít nhất ${Game.luat(C.id).ck} câu để qua bài.</p>`:''}${n.rv?`<div class="who">${Game.mine()}</div><p>Ôn lại ${Game.block(n).length} từ của 4 bài vừa học.</p>`:""}<p class="qn">${again&&k3<3?Game.PATCH+' câu · '+Game.modes(n)[0]:Game.total(n)+' câu · '+Game.modes(n).join(', rồi ')}</p><div class="minis" ${n.rv?"hidden":""}>${n.words.map(w=>`<button data-w="${w}">${Game.pic(w,1)}<b>${w}</b></button>`).join('')}</div><button class="cta" data-go>${again?k3<3?'Vá sao':'Chơi lại':'Bắt đầu'}</button></div>`);
+ else if(n.type==='stage')sheet(`<div class="cen"><small>Bài ${n.n} trên ${LESSONS.length}</small><h2>${n.label}</h2><div class="s3">${[1,2,3].map(q=>IC.star(q<=k3)).join('')}</div>${again&&k3<3?`<p>Bài vá sao: chỉ ${Game.PATCH} câu, sai tối đa ${Game.vaSai(n)} câu là đủ 3 sao.</p>`:''}${!again&&n.words.length?`<p>5 câu cuối là vòng chốt: đúng ít nhất ${Game.luat(C.id).ck} câu để qua bài.</p>`:''}${n.rv?`<div class="who">${Game.mine()}</div><p>Ôn lại ${Game.block(n).length} từ của 4 bài vừa học.</p>`:""}<p class="qn">${again&&k3<3?Game.PATCH+' câu · '+Game.modes(n)[0]:Game.total(n)+' câu · '+Game.modes(n).join(', rồi ')}</p><div class="minis" ${n.rv?"hidden":""}>${n.words.map(w=>`<button data-w="${w}">${Game.pic(w,1)}<b ${w.split(/[ -]/).some(x=>x.length>10)?'class="dai"':''}>${w}</b></button>`).join('')}</div><button class="cta" data-go>${again?k3<3?'Vá sao':'Chơi lại':'Bắt đầu'}</button></div>`);
  else if(n.type==='boss'&&!again&&Game.power()<n.power)khoaBoss(n);
  else if(n.type==='boss')sheet(`<div class="cen"><small>Boss ${n.bossRound}/3 · ${LEVEL[n.bossRound-1]}</small><h2>${n.label}</h2><div class="vs"><div>${Game.mine()}<b>${IC.bolt}${Game.power()}</b><span>Robot của bé</span></div><strong>VS</strong><div><img src="${Game.art('phan-dien-'+String(n.foe+1).padStart(2,'0'))}" alt="${n.label}"><b>${IC.bolt}${n.power}</b><span>Chiêu: ${Game.move(n.foe)[1]}</span></div></div><p>15 câu, mỗi câu ${Game.limit(C.id,n.bossRound)} giây. Robot còn máu sau câu cuối là thắng. Sai 3 câu liền, hoặc sai đủ 5 câu, thì mất thêm máu.</p><button class="cta red" data-go>${again?'Đấu lại':'Vào trận'}</button></div>`);
  else{const w=weakOnes(),key=M.key?.[C.id],ck=(ok,t)=>`<li class="${ok?'ok':''}"><i>${ok?'✓':''}</i>${t}</li>`;
