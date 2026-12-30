@@ -1701,7 +1701,7 @@ const gearPower=()=>Math.min(10,(S.buy||{})[MAP.chapter()]||0),bought=()=>{const
    w1 sai 1 câu, w3 phạt thêm khi sai 3 câu liền, w5 phạt thêm mỗi khi đủ 5 câu sai; ck và lai: số câu cần đúng ở vòng chốt lần đầu và lần làm lại.
    b1, b3, b5: % máu mất ở boss; bh: % máu được cộng ở mốc đúng 3, 5, 7 câu liền; sac: giá một lần sạc lực chiến */
 const LUAT=[{w1:5,w3:10,w5:5,ck:3,lai:3,b1:[8,10,12],b3:10,b5:10,bh:[5,10,15],sac:100},{w1:6,w3:15,w5:10,ck:4,lai:3,b1:[10,12,15],b3:15,b5:15,bh:[5,10,10],sac:150},{w1:7,w3:20,w5:10,ck:4,lai:4,b1:[12,15,18],b3:15,b5:15,bh:[5,5,10],sac:200},{w1:8,w3:20,w5:15,ck:4,lai:4,b1:[15,18,20],b3:20,b5:20,bh:[5,5,10],sac:250}];
-const luat=(c=NODE.chapterId)=>LUAT[Math.min(3,(c-1)/3|0)],MOC=[0,0,0,5,0,5,0,10],mocOf=n=>(n-1)%7+1;
+const luat=(c=NODE.chapterId)=>LUAT[Math.min(3,(c-1)/3|0)],MOC=[0,0,0,5,0,5,0,10],TH=[0,0,0,5,0,10,0,15],mocOf=n=>(n-1)%7+1;
 /* Sạc lực chiến bằng xu: +5 mỗi lần, tối đa 4 lần mỗi chương */
 const SACMAX=4,sacGia=()=>luat(MAP.chapter()).sac,sacCon=()=>SACMAX-(S.sac[MAP.chapter()]||0),sacMua=()=>{const c=MAP.chapter(),g=sacGia();if(sacCon()<1||S.coins<g)return false;S.coins-=g;S.sac[c]=(S.sac[c]||0)+1;save();return true};
 /* vá sao: hụt 2 lần cùng một bài thì lần sau được sai 3 câu */
@@ -2095,8 +2095,8 @@ async function games(){
      if(k==='g'){const g=$('#gp');g.textContent=t;g.classList.add('got')}
      if(CK&&at>=N-CHOT)good?cr++:cw.push(t);if(good){first++;bad=0;k==='s'?lastL.then(()=>on()&&say(t)):say(t);clearOne(t,k)}else{bad++;sai++;missed.add(t);if(!AGAIN||k)miss(t,k)}
      return res},
-    score:(x=50,y=35)=>{if(scored||!res?.good)return;scored=1;cb++;const g=pay+(cb>=3?5:0);pts+=g;yes();pop(`+${g}${cb>=3?` <small>chuỗi ${cb}</small>`:''}`,x,y);if(!done&&++prog>=goal)done=true;const m=mocOf(cb),mx=AGAIN?0:MOC[m];if(PT){if(cb%5===0)Party.praise(cb+' in a row!','Đúng '+cb+' câu liên tiếp',900)}
-     else if(MOC[m]){const h=m>3?Math.min(130,hp+10)-hp:0,w=[h&&`+${h} máu`,mx&&`+${mx} xu`].filter(Boolean).join(', ');hp+=h;bonus+=mx;if(m>3)Party.praise(cb+' in a row!',`Đúng ${cb} câu liền${w?': '+w:'!'}`,900);else if(w)setTimeout(()=>on()&&stage.isConnected&&pop(w,x>60?30:60,55),350)}hud(at+1)},
+    score:(x=50,y=35)=>{if(scored||!res?.good)return;scored=1;cb++;const g=pay+(cb>=3?5:0);pts+=g;yes();pop(`+${g}${cb>=3?` <small>chuỗi ${cb}</small>`:''}`,x,y);if(!done&&++prog>=goal)done=true;const m=mocOf(cb),mx=AGAIN?0:TH[m];if(PT){if(cb%5===0)Party.praise(cb+' in a row!','Đúng '+cb+' câu liên tiếp',900)}
+     else if(TH[m]){const h=Math.min(130,hp+TH[m])-hp,w=[h&&`+${h} máu`,mx&&`+${mx} xu`].filter(Boolean).join(', ');hp+=h;bonus+=mx;if(m>3)Party.praise(cb+' in a row!',`Đúng ${cb} câu liền${w?': '+w:'!'}`,900);else if(w)setTimeout(()=>on()&&stage.isConnected&&pop(w,x>60?30:60,55),350)}hud(at+1)},
     hurt:(x=8,y=22)=>{if(hurted||!res||res.good)return;hurted=1;cb=0;const w3=!PT&&!SOFT&&bad>2?R.w3:0,w5=!PT&&!SOFT&&sai%5===0?R.w5:0,loss=BITE+w3+w5;why=(w3?` Sai 3 câu liền nên mất thêm ${w3}.`:'')+(w5?` Đã sai ${sai} câu nên mất thêm ${w5}.`:'');if(bad>2)bad=0;lost=loss;hp=Math.max(0,hp-loss);if(build&&!done&&prog>0)prog--;boom();stage.classList.add('ouch');setTimeout(()=>stage.classList.remove('ouch'),320);pop('-'+loss+(w3?' <small>sai 3 câu liền</small>':w5?` <small>sai ${sai} câu</small>`:''),x,y,'bad');hud(at+1)}};
    await G.turn(q,stage,api);if(!on())return;
    res.good?api.score():api.hurt();
@@ -2360,7 +2360,7 @@ const HD=(()=>{
  const step=(x,y)=>`<rect x="${x}" y="${y}" width="56" height="9" rx="3" fill="#8a5a36" ${L}/>`,A=TROART,car=(x,y,d)=>at(A.dxCar({head:()=>''},d).split('</svg>')[0]+'</svg>',x,y,56,78)+`<circle cx="${x+28}" cy="${y+42}" r="15" fill="#dff1ff"/>`+at(heroCut(1),x+14,y+28,28,28),wall=(x,y,w=54)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="34" rx="6" fill="#ffc93c" ${L}/><path d="M${x-w/2+8} ${y+32}l12 -30M${x-w/2+26} ${y+32}l12 -30" stroke="#33172f" stroke-width="6"/>`;
  return {
  chung:{n:'Luật chung',g:'Giữ máu và nhớ từ mới',s:()=>[
-  ['ok','Đúng 3, 5, 7 câu liền','Thêm xu, từ 5 câu thêm cả máu',[0,1,2,3,4,5,6].map(i=>`<circle cx="${22+i*26}" cy="40" r="${i%2||!i?9:12}" fill="${i%2||!i?'#1f9d6a':'#ffc93c'}" ${L}/><path d="M${17+i*26} 40l4 4 7-8" fill="none" stroke="${i%2||!i?'#fff':'#33172f'}" stroke-width="3.5"/>`).join('')+`<rect x="14" y="78" width="124" height="18" rx="9" fill="#23a566" ${L}/><path d="M138 77H176a10 10 0 0 1 0 20H138" fill="#cfe8d6" stroke="#1f9d6a" stroke-width="3" stroke-dasharray="6 4"/><text x="160" y="92" font-size="13">+10</text>`],
+  ['ok','Đúng 3, 5, 7 câu liền','Thêm máu và xu, càng liền càng nhiều',[0,1,2,3,4,5,6].map(i=>`<circle cx="${22+i*26}" cy="40" r="${i%2||!i?9:12}" fill="${i%2||!i?'#1f9d6a':'#ffc93c'}" ${L}/><path d="M${17+i*26} 40l4 4 7-8" fill="none" stroke="${i%2||!i?'#fff':'#33172f'}" stroke-width="3.5"/>`).join('')+`<rect x="14" y="78" width="124" height="18" rx="9" fill="#23a566" ${L}/><path d="M138 77H176a10 10 0 0 1 0 20H138" fill="#cfe8d6" stroke="#1f9d6a" stroke-width="3" stroke-dasharray="6 4"/><text x="160" y="92" font-size="13">+10</text>`],
   ['no','Sai','Mất máu. Sai 3 câu liền hoặc đủ 5 câu: mất thêm',hp(34,.55,'#f0a21c')+`<text x="100" y="98" font-size="34" fill="#cf2f36">− máu</text>`],
   ['st','Còn 80 máu: 3 sao','5 câu cuối là vòng chốt từ mới',star(56,58,2.2)+star(100,46,2.6)+star(144,58,2.2)+hp(98,.8,'#23a566')]]},
  'lap-rap':{g:'Lắp xong một robot',s:()=>[
