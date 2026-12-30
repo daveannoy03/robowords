@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RoboWords</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="RoboWords"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#33172f"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="RoboWords"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#33172f"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@600;700&display=swap">
 <style>:root{--ink:#33172f;--cream:#fff8f0;--gold:#ffc93c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #mapv{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column}
 #back{position:absolute;inset:0;width:100%;height:100%}
-#bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:var(--ink);color:#fff}
+#bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;padding:max(10px,var(--tren,0px)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:var(--ink);color:#fff}
 #bar h1{font:700 22px/1.1 "Chakra Petch",sans-serif;margin:0}#bar small{font-size:14px;opacity:.85;white-space:nowrap}
 #prog{flex:1;min-width:60px;height:16px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden}#mbar{display:block;height:100%;border-radius:8px;background:var(--gold);transition:width .8s}
 #shopBtn{display:flex;gap:8px;align-items:center;min-height:48px;padding:0 16px;border-radius:14px;background:var(--gold);color:var(--ink);font-weight:800;box-shadow:0 4px 0 #b97c00;white-space:nowrap}
@@ -364,7 +364,7 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #game .hub.sh{grid-template-columns:minmax(0,1fr)}
 #game .wares{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-#game .war{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom));overflow:hidden}
+#game .war{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:max(12px,var(--tren,0px)) 0 max(8px,env(safe-area-inset-bottom));overflow:hidden}
 #game .war .note{margin:0 14px}
 #game .whead{display:flex;gap:14px;align-items:center;padding:0 14px}
 #game .life{flex:1;background:var(--paper);border-radius:14px;padding:8px 20px 4px 16px}
@@ -662,7 +662,7 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #game .vlv button:first-child{border-radius:10px 0 0 10px;margin:0}
 #game .vlv button:last-child{border-radius:0 10px 10px 0}
 #game .vk .vlv [aria-pressed=true]{background:#1d55c4;color:#fff}
-#game main:has(.s2){height:calc(100dvh - var(--duoi,0px));max-width:1360px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex}
+#game main:has(.s2){height:calc(100dvh - var(--duoi,0px));max-width:1360px;padding-top:max(12px,var(--tren,0px));padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex}
 #game .s2{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;--go:#a8622f;--go2:#7c4520;--thep:#27405c}
 #game .s2 button{min-height:44px}
 #game .s2 svg,#game .s2 img{display:block;object-fit:contain}
@@ -1016,12 +1016,12 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #game .lt em{font-size:13px}
 }
 #game{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:none;touch-action:manipulation}#game.open{display:block}
-#game main{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#game main{padding-top:max(16px,var(--tren,0px));padding-bottom:max(24px,env(safe-area-inset-bottom))}
 #game .opts.l4x{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#game .opts.l4x .opt svg{height:clamp(80px,14vh,130px)}#game .stars{display:flex;gap:8px;justify-content:center}
 #game .opt span{font-weight:600}#game .shopb{white-space:nowrap}
 #game.photo{background-size:cover;background-position:center}#game.photo #sky{display:none}#game.photo .top h1{background:var(--paper);border-radius:12px;padding:6px 16px}#game.photo .arena h3{color:#fff;text-shadow:0 2px 3px #000}
 #game .opts.l4x.many{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px}#game .opts.l4x.many .opt{padding:7px 4px}#game .opts.l4x.many .opt svg{height:clamp(62px,10.5vh,96px)}#game .opts.l4x.many .opt b{font-size:17px;overflow-wrap:anywhere}#game .opts.l4x.many .opt span{font-size:14px;line-height:1.25}
-</style><style>.upd{z-index:120}.upd>div{display:grid;justify-items:center;gap:6px}.upd .ok{margin-top:14px;min-height:60px;padding:10px 34px;border:0;border-radius:14px;background:#1d55c4;color:#fff;font:700 24px/1.2 sans-serif}.upd .ok:disabled{opacity:.6}.upd .lnk{border:0;background:none;color:#33172f;font-size:18px;min-height:48px;text-decoration:underline}</style></head><body>
+</style><style>.upd{z-index:120}.upd>div{display:grid;justify-items:center;gap:6px}.upd .ok{margin-top:14px;min-height:60px;padding:10px 34px;border:0;border-radius:14px;background:#1d55c4;color:#fff;font:700 24px/1.2 sans-serif}.upd .ok:disabled{opacity:.6}.upd .lnk{border:0;background:none;color:#33172f;font-size:18px;min-height:48px;text-decoration:underline}</style><style>:root{--tren:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),16px))}html{background:#33172f}#vien{position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));z-index:2147483647;pointer-events:none;background-color:#33172f;-webkit-background-clip:text;background-clip:text}#vien::before{content:"";position:absolute;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#33172f}</style></head><body><div id="vien" aria-hidden="true"></div>
 <div id="mapv"><svg id="back" viewBox="0 0 1180 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 <header id="bar"><button id="chBtn" aria-label="Chọn chương"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></button><button class="pg" id="pvC" aria-label="Chương trước">‹</button><div class="ttl"><h1 id="chName"></h1><small><span id="mile"></span> · <span id="wcount"></span></small></div><button class="pg" id="nxC" aria-label="Chương sau">›</button><div id="prog"><i id="mbar"></i></div><button id="shopBtn"><i></i><b id="coinText">0</b><span>Shop</span></button><button id="setBtn" aria-label="Cài đặt"><svg viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd"><path d="M10 1h4l.6 3 2 .9L19.200 3 22 5.800 20.200 8.400l.8 2L24 11v3l-3 .7-.8 2 1.800 2.500L19.200 22l-2.600-1.800-2 .8L14 24h-4l-.6-3-2-.8L4.800 22 2 19.200l1.800-2.500-.8-2L0 14v-3l3-.6.8-2L2 5.800 4.800 3l2.600 1.900 2-.9zM12 8a4.300 4.300 0 1 0 0 8.600A4.300 4.300 0 0 0 12 8z"/></svg></button><button id="adult" aria-label="Dành cho phụ huynh"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="7" r="4.500"/><path d="M3 22q0-9 9-9t9 9z"/></svg></button></header><div id="dots" aria-hidden="true"></div><div id="khow"><button id="khoBtn" hidden></button></div>
 <main id="stage"><div id="world"><svg id="scene" aria-hidden="true"></svg><div id="nodes"></div><div id="hero"><div id="heroIn"></div><div id="bub"></div></div></div></main></div>
