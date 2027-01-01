@@ -704,10 +704,10 @@ h2,.num{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
 #game .man .dho.gap b{color:var(--d)}
 #game .man .dho.gap svg{animation:dhorung .25s linear infinite alternate}
 @keyframes dhorung{from{rotate:-4deg}to{rotate:4deg}}
-#game .man .khung .dho{position:relative;flex:0 0 76px;width:76px;height:76px;margin:-14px 0 -8px}
+#game /* left/top về 0: nếu không,#game vị trí 962px của mốc học đẩy đồng hồ boss ra ngoài màn hình (bản 24 đến 30) */.man .khung .hg2 .dho{position:relative;left:0;top:0;flex:0 0 82px;width:82px;height:82px;margin:-15px 0 -4px}
 #game .man .khung .dho svg,#game .man .khung .dho b{position:absolute}
 #game .man .khung .dho svg *{position:static}
-#game .man .khung .dho b{font-size:23px}
+#game .man .khung .dho b{font-size:29px}
 #game .man .anhq{z-index:3}
 #game .man .anhq svg{inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
 #game .man .anhq svg *{position:static}
